@@ -1,0 +1,1368 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr" class="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fixora — Complete Appliance Repair Services</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                screens: {
+                    'xs': '320px',
+                    'sm': '480px',
+                    'md': '768px',
+                    'lg': '1024px',
+                    'xl': '1280px',
+                    '2xl': '1536px',
+                },
+                extend: {
+                    colors: {
+                        brand: {
+                            50: '#eff6ff',
+                            100: '#dbeafe',
+                            500: '#3b82f6',
+                            600: '#2563eb',
+                            700: '#1d4ed8',
+                            800: '#1e40af',
+                            900: '#1e3a8a',
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <!-- FontAwesome CDN -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+    
+    <style>
+        *, ::before, ::after {
+            box-sizing: border-box;
+        }
+        html, body {
+            max-width: 100vw;
+            overflow-x: hidden !important;
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+        img, svg, video, iframe, canvas {
+            max-width: 100%;
+            height: auto;
+        }
+        p, h1, h2, h3, h4, h5, h6, span, a, li, td, th, label, input, select, textarea, button {
+            overflow-wrap: break-word;
+            word-break: break-word;
+        }
+        @media (max-width: 480px) {
+            .container, .max-w-7xl, .max-w-6xl, .max-w-5xl, .max-w-4xl, .max-w-3xl, .max-w-2xl, .max-w-xl {
+                padding-left: 1rem !important;
+                padding-right: 1rem !important;
+            }
+            h1 { font-size: 1.75rem !important; line-height: 2.25rem !important; }
+            h2 { font-size: 1.35rem !important; line-height: 1.85rem !important; }
+        }
+        @media (max-width: 320px) {
+            .container, .max-w-7xl, .max-w-6xl {
+                padding-left: 0.75rem !important;
+                padding-right: 0.75rem !important;
+            }
+            h1 { font-size: 1.5rem !important; line-height: 2rem !important; }
+            h2 { font-size: 1.2rem !important; line-height: 1.6rem !important; }
+        }
+        .dropdown-menu {
+            opacity: 0;
+            visibility: hidden;
+            transform: translateY(8px);
+            transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .group:hover .dropdown-menu,
+        .dropdown-menu.show {
+            opacity: 1;
+            visibility: visible;
+            transform: translateY(0);
+        }
+        .glass-nav {
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+        }
+        .modal-backdrop {
+            backdrop-filter: blur(8px);
+        }
+        [dir="rtl"] .dropdown-menu {
+            left: auto;
+            right: 0;
+        }
+        [dir="rtl"] .rtl-flip {
+            transform: scaleX(-1);
+        }
+        .service-card-lift {
+            transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .service-card-lift:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 25px -5px rgba(37, 99, 235, 0.15), 0 8px 10px -6px rgba(37, 99, 235, 0.1);
+        }
+
+        /* Mobile Breakpoints & Responsive Typography (320px, 480px, 768px, 1024px) */
+        @media (max-width: 480px) {
+            h1 { font-size: clamp(1.65rem, 7vw, 2.5rem) !important; line-height: 1.25 !important; }
+            h2 { font-size: clamp(1.35rem, 5.5vw, 2rem) !important; line-height: 1.3 !important; }
+            h3 { font-size: clamp(1.15rem, 4.5vw, 1.5rem) !important; line-height: 1.35 !important; }
+            .hero-actions { flex-direction: column !important; width: 100% !important; align-items: stretch !important; }
+            .hero-actions > * { width: 100% !important; text-align: center !important; justify-content: center !important; }
+        }
+        @media (max-width: 320px) {
+            html { font-size: 14px; }
+            .px-mobile-sm { padding-left: 0.5rem !important; padding-right: 0.5rem !important; }
+        }
+    
+        /* RTL Icon & Layout Styles */
+        html[dir="rtl"] .fa-arrow-right,
+        html[dir="rtl"] .fa-arrow-left,
+        html[dir="rtl"] .fa-chevron-right,
+        html[dir="rtl"] .fa-chevron-left,
+        html[dir="rtl"] .fa-angle-right,
+        html[dir="rtl"] .fa-angle-left,
+        html[dir="rtl"] .fa-circle-chevron-right,
+        html[dir="rtl"] .fa-long-arrow-right,
+        html[dir="rtl"] .fa-arrow-right-long,
+        html[dir="rtl"] .fa-right-from-bracket,
+        html[dir="rtl"] .fa-right-to-bracket,
+        html[dir="rtl"] .fa-paper-plane,
+        html[dir="rtl"] .fa-location-arrow,
+        html[dir="rtl"] .fa-quote-left,
+        html[dir="rtl"] .fa-truck-fast,
+        html[dir="rtl"] .fa-truck-medical,
+        html[dir="rtl"] .fa-circle-play,
+        html[dir="rtl"] .fa-phone-flip,
+        html[dir="rtl"] .rtl-flip {
+            transform: scaleX(-1);
+            display: inline-block;
+        }
+
+        html[dir="rtl"] .mr-1 { margin-right: 0 !important; margin-left: 0.25rem !important; }
+        html[dir="rtl"] .mr-1\.5 { margin-right: 0 !important; margin-left: 0.375rem !important; }
+        html[dir="rtl"] .mr-2 { margin-right: 0 !important; margin-left: 0.5rem !important; }
+        html[dir="rtl"] .mr-2\.5 { margin-right: 0 !important; margin-left: 0.625rem !important; }
+        html[dir="rtl"] .mr-3 { margin-right: 0 !important; margin-left: 0.75rem !important; }
+        html[dir="rtl"] .mr-4 { margin-right: 0 !important; margin-left: 1rem !important; }
+
+        html[dir="rtl"] .ml-1 { margin-left: 0 !important; margin-right: 0.25rem !important; }
+        html[dir="rtl"] .ml-1\.5 { margin-left: 0 !important; margin-right: 0.375rem !important; }
+        html[dir="rtl"] .ml-2 { margin-left: 0 !important; margin-right: 0.5rem !important; }
+        html[dir="rtl"] .ml-2\.5 { margin-left: 0 !important; margin-right: 0.625rem !important; }
+        html[dir="rtl"] .ml-3 { margin-left: 0 !important; margin-right: 0.75rem !important; }
+        html[dir="rtl"] .ml-4 { margin-left: 0 !important; margin-right: 1rem !important; }
+
+    </style>
+
+    <script>
+                function toggleMobileMenu() {
+            const m = document.getElementById('mobileMenu');
+            const b = document.getElementById('mobileDrawerBackdrop');
+            if (!m || !b) return;
+
+            const isHidden = m.classList.contains('hidden');
+            if (isHidden) {
+                m.classList.remove('hidden');
+                b.classList.remove('hidden');
+                document.body.classList.add('overflow-hidden');
+            } else {
+                m.classList.add('hidden');
+                b.classList.add('hidden');
+                document.body.classList.remove('overflow-hidden');
+            }
+        }
+    </script>
+
+    <!-- Global Fail-Proof Mobile Menu Toggle -->
+    <script>
+                function toggleMobileMenu() {
+            const m = document.getElementById('mobileMenu');
+            const b = document.getElementById('mobileDrawerBackdrop');
+            if (!m || !b) return;
+
+            const isHidden = m.classList.contains('hidden');
+            if (isHidden) {
+                m.classList.remove('hidden');
+                b.classList.remove('hidden');
+                document.body.classList.add('overflow-hidden');
+            } else {
+                m.classList.add('hidden');
+                b.classList.add('hidden');
+                document.body.classList.remove('overflow-hidden');
+            }
+        }
+    </script>
+    <!-- Immediate Theme & RTL Initialization (Prevents Flash of Unstyled Content) -->
+    <script>
+        (function() {
+            var theme = localStorage.getItem('theme');
+            if (theme === 'dark' || (!theme && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+                document.documentElement.classList.add('dark');
+                document.documentElement.classList.remove('light');
+            } else {
+                document.documentElement.classList.remove('dark');
+                document.documentElement.classList.add('light');
+            }
+            var dir = localStorage.getItem('dir');
+            if (dir === 'rtl') {
+                document.documentElement.setAttribute('dir', 'rtl');
+            } else {
+                document.documentElement.setAttribute('dir', 'ltr');
+            }
+        })();
+    </script>
+
+</head>
+<body class="bg-slate-50 dark:bg-slate-950 text-slate-800 dark:text-slate-100 min-h-screen font-sans flex flex-col justify-between transition-colors duration-300 overflow-x-hidden">
+
+    <!-- ================= NAVBAR (SAME AS INDEX.HTML) ================= -->
+    <header class="fixed top-0 left-0 right-0 w-full z-50 bg-white/90 dark:bg-slate-900/90 glass-nav border-b border-slate-200/80 dark:border-slate-800/80 transition-colors duration-300 shadow-sm">
+        <nav class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8" aria-label="Main Navigation">
+            <div class="flex items-center justify-between h-16">
+
+                <!-- BRAND LOGO -->
+                <div class="flex-shrink-0 flex items-center">
+                    <a href="index.html" class="flex items-center group focus:outline-none rounded-lg py-1">
+                        <span class="text-2xl font-black tracking-tight text-slate-900 dark:text-white leading-none">
+                            Fix<span class="text-blue-600 dark:text-blue-500">ora</span>
+                        </span>
+                        <span class="inline-block w-2.5 h-2.5 rounded-full bg-emerald-500 ml-1 shadow-sm shadow-emerald-500/50 group-hover:scale-125 transition-transform duration-200"></span>
+                    </a>
+                </div>
+
+                <!-- DESKTOP NAVBAR LINKS -->
+                <div class="hidden lg:flex items-center space-x-1 rtl:space-x-reverse text-xs font-semibold">
+                    <!-- Home Dropdown -->
+                    <div class="relative group py-5">
+                        <button class="flex items-center gap-1 px-3.5 py-2 rounded-xl text-slate-700 dark:text-slate-200 hover:text-blue-600 dark:hover:text-blue-400 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors focus:outline-none">
+                            <span>Home</span>
+                            <i class="fa-solid fa-chevron-down text-[9px] text-slate-400 group-hover:rotate-180 transition-transform"></i>
+                        </button>
+                        <div class="dropdown-menu absolute left-0 rtl:right-0 mt-0 w-56 bg-white dark:bg-slate-900 rounded-2xl shadow-2xl border border-slate-200 dark:border-slate-800 py-2 z-50">
+                            <a href="index.html" class="flex items-center px-4 py-2.5 text-xs font-bold text-blue-600 dark:text-blue-400 bg-blue-50 dark:bg-slate-800">
+                                <i class="fa-solid fa-house-chimney mr-3 rtl:ml-3 rtl:mr-0 text-xs"></i>
+                                <span>Home 1 — Fast Repair</span>
+                            </a>
+                            <a href="home2.html" class="flex items-center px-4 py-2.5 text-xs text-slate-700 dark:text-slate-200 hover:bg-blue-50 dark:hover:bg-slate-800 hover:text-blue-600 dark:hover:text-blue-400 transition-colors">
+                                <i class="fa-solid fa-screwdriver-wrench text-emerald-500 mr-3 rtl:ml-3 rtl:mr-0 text-xs"></i>
+                                <span>Home 2 — Service Hub</span>
+                            </a>
+                        </div>
+                    </div>
+
+                    <a href="services.html" class="px-3.5 py-2 rounded-xl text-slate-700 dark:text-slate-200 hover:text-blue-600 dark:hover:text-blue-400 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors">Services</a>
+                    <a href="how-it-works.html" class="px-3.5 py-2 rounded-xl text-slate-700 dark:text-slate-200 hover:text-blue-600 dark:hover:text-blue-400 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors">How It Works</a>
+                    <a href="pricing-guide.html" class="px-3.5 py-2 rounded-xl text-slate-700 dark:text-slate-200 hover:text-blue-600 dark:hover:text-blue-400 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors">Pricing Guide</a>
+                    <a href="testimonials.html" class="px-3.5 py-2 rounded-xl text-slate-700 dark:text-slate-200 hover:text-blue-600 dark:hover:text-blue-400 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors">Testimonials</a>
+
+                    <!-- Track Repair -->
+                    <a href="track-repair.html" class="px-3.5 py-2 rounded-xl text-slate-700 dark:text-slate-200 hover:text-blue-600 dark:hover:text-blue-400 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors flex items-center gap-2">
+                        <span class="relative flex h-2 w-2">
+                          <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
+                          <span class="relative inline-flex rounded-full h-2 w-2 bg-emerald-500"></span>
+                        </span>
+                        <span>Track Repair</span>
+                    </a>
+
+                    <!-- Dashboard Dropdown -->
+                    <div class="relative group py-5">
+                        <button class="flex items-center gap-1 px-3.5 py-2 rounded-xl text-slate-700 dark:text-slate-200 hover:text-blue-600 dark:hover:text-blue-400 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors focus:outline-none">
+                            <span>Dashboard</span>
+                            <i class="fa-solid fa-chevron-down text-[9px] text-slate-400 group-hover:rotate-180 transition-transform"></i>
+                        </button>
+                        <div class="dropdown-menu absolute left-0 rtl:right-0 mt-0 w-56 bg-white dark:bg-slate-900 rounded-2xl shadow-2xl border border-slate-200 dark:border-slate-800 py-2 z-50">
+                            <a href="admin-dashboard.html" class="flex items-center px-4 py-2.5 text-xs text-slate-700 dark:text-slate-200 hover:bg-blue-50 dark:hover:bg-slate-800 hover:text-blue-600 dark:hover:text-blue-400 transition-colors">
+                                <i class="fa-solid fa-user-shield text-purple-500 mr-3 rtl:ml-3 rtl:mr-0 text-xs"></i>
+                                <span>Admin Dashboard</span>
+                            </a>
+                            <a href="user-dashboard.html" class="flex items-center px-4 py-2.5 text-xs text-slate-700 dark:text-slate-200 hover:bg-blue-50 dark:hover:bg-slate-800 hover:text-blue-600 dark:hover:text-blue-400 transition-colors">
+                                <i class="fa-solid fa-user text-blue-500 mr-3 rtl:ml-3 rtl:mr-0 text-xs"></i>
+                                <span>User Dashboard</span>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- RIGHT-SIDE CONTROLS -->
+                <div class="flex items-center space-x-1.5 sm:space-x-2 rtl:space-x-reverse shrink-0">
+                    <button id="themeToggleBtn" onclick="toggleTheme()" type="button" class="hidden lg:flex p-2 sm:p-2.5 text-slate-600 dark:text-slate-300 hover:bg-slate-200/60 dark:hover:bg-slate-800/60 rounded-xl border border-slate-300/80 dark:border-slate-700/80 items-center gap-1.5 text-xs font-semibold shadow-sm" title="Toggle Dark/Light Theme">
+                        <i id="themeIcon" class="fa-solid fa-moon text-indigo-500 text-sm"></i>
+                        <span id="themeText" class="hidden md:inline text-[11px]">Dark</span>
+                    </button>
+                    <button id="rtlToggleBtn" onclick="toggleRTL()" type="button" class="hidden lg:flex p-2 sm:p-2.5 text-slate-600 dark:text-slate-300 hover:bg-slate-200/60 dark:hover:bg-slate-800/60 rounded-xl border border-slate-300/80 dark:border-slate-700/80 items-center gap-1.5 text-xs font-semibold shadow-sm" title="Toggle RTL Direction">
+                        <i class="fa-solid fa-right-left text-blue-600 text-xs"></i>
+                        <span id="rtlText" class="hidden md:inline text-[11px]">RTL</span>
+                    </button>
+                    <a href="login.html" class="hidden lg:inline-flex items-center justify-center px-3 sm:px-4 py-2 rounded-xl font-extrabold text-xs text-white bg-blue-600 hover:bg-blue-700 shadow-md shadow-blue-600/30 transition-all transform hover:-translate-y-0.5 gap-1.5">
+                        <i class="fa-solid fa-user text-xs"></i>
+                        <span class="hidden sm:inline">Login</span>
+                    </a>
+
+                    <!-- Hamburger Menu Button (Visible on mobile/tablet view) -->
+                    <button onclick="toggleMobileMenu()" type="button" class="lg:hidden p-2 sm:p-2.5 rounded-xl text-slate-700 dark:text-slate-200 hover:bg-slate-200 dark:hover:bg-slate-800 focus:outline-none border border-slate-300/80 dark:border-slate-700/80 shadow-sm" title="Open Navigation Menu">
+                        <i id="hamburgerIcon" class="fa-solid fa-bars text-base"></i>
+                    </button>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <!-- MOBILE / DESKTOP SLIDE-OUT DRAWER BACKDROP & MENU -->
+    <div id="mobileDrawerBackdrop" onclick="toggleMobileMenu()" class="hidden fixed inset-0 z-[990] bg-slate-950/75 backdrop-blur-sm transition-opacity"></div>
+    
+    <div id="mobileMenu" class="hidden fixed inset-y-0 right-0 rtl:right-auto rtl:left-0 z-[999] w-72 sm:w-80 h-screen bg-white dark:bg-slate-900 border-l rtl:border-l-0 rtl:border-r border-slate-200 dark:border-slate-800 shadow-2xl flex flex-col justify-between p-6 overflow-y-auto custom-scrollbar">
+        
+        <!-- Drawer Header -->
+        <div class="flex items-center justify-between pb-4 border-b border-slate-200 dark:border-slate-800">
+            <a href="index.html" class="flex items-center gap-1.5">
+                <span class="text-xl font-black tracking-tight text-slate-900 dark:text-white">Fix<span class="text-blue-600 dark:text-blue-500">ora</span></span>
+                <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
+            </a>
+            <button onclick="toggleMobileMenu()" class="w-8 h-8 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white flex items-center justify-center transition-colors">
+                <i class="fa-solid fa-xmark text-sm"></i>
+            </button>
+        </div>
+
+        <!-- Navigation Topics List (All Topics High-Contrast & Collapsible Accordions) -->
+        <div class="py-4 space-y-3.5 text-sm font-black text-slate-900 dark:text-white overflow-y-auto custom-scrollbar flex-grow">
+            
+            <!-- HOME ACCORDION -->
+            <div>
+                <button onclick="toggleMobileHomeSubmenu()" type="button" class="w-full flex items-center justify-between py-1.5 text-slate-900 dark:text-white hover:text-blue-600 dark:hover:text-blue-400 transition-colors focus:outline-none">
+                    <span class="flex items-center gap-2.5"><i class="fa-solid fa-house-chimney text-blue-500 text-xs"></i> Home</span>
+                    <i id="drawerHomeIcon" class="fa-solid fa-chevron-down text-[10px] text-slate-400 transition-transform duration-200"></i>
+                </button>
+                <div id="drawerHomeSubmenu" class="hidden pl-6 pt-2 pb-1 space-y-2 border-l-2 border-slate-200 dark:border-slate-800 ml-2 mt-1">
+                    <a href="index.html" class="flex items-center justify-between py-1 text-xs font-bold text-slate-700 dark:text-slate-200 hover:text-blue-600 dark:hover:text-blue-400">
+                        <span class="flex items-center gap-2"><i class="fa-solid fa-bolt text-blue-500 text-[10px]"></i> Home 1 — Fast Repair</span>
+                    </a>
+                    <a href="home2.html" class="flex items-center justify-between py-1 text-xs font-bold text-slate-700 dark:text-slate-200 hover:text-emerald-600 dark:hover:text-emerald-400">
+                        <span class="flex items-center gap-2"><i class="fa-solid fa-screwdriver-wrench text-emerald-500 text-[10px]"></i> Home 2 — Service Hub</span>
+                    </a>
+                </div>
+            </div>
+
+            <!-- SERVICES CATALOG -->
+            <a href="services.html" class="flex items-center justify-between py-1.5 text-slate-900 dark:text-white hover:text-blue-600 dark:hover:text-blue-400 transition-colors">
+                <span class="flex items-center gap-2.5"><i class="fa-solid fa-layer-group text-indigo-500 text-xs"></i> Services Catalog</span>
+                <i class="fa-solid fa-chevron-right text-[10px] text-slate-400 rtl:rotate-180"></i>
+            </a>
+
+            <!-- HOW IT WORKS -->
+            <a href="how-it-works.html" class="flex items-center justify-between py-1.5 text-slate-900 dark:text-white hover:text-blue-600 dark:hover:text-blue-400 transition-colors">
+                <span class="flex items-center gap-2.5"><i class="fa-solid fa-list-check text-amber-500 text-xs"></i> How It Works</span>
+                <i class="fa-solid fa-chevron-right text-[10px] text-slate-400 rtl:rotate-180"></i>
+            </a>
+
+            <!-- PRICING GUIDE -->
+            <a href="pricing-guide.html" class="flex items-center justify-between py-1.5 text-slate-900 dark:text-white hover:text-blue-600 dark:hover:text-blue-400 transition-colors">
+                <span class="flex items-center gap-2.5"><i class="fa-solid fa-tag text-blue-500 text-xs"></i> Pricing Guide</span>
+                <i class="fa-solid fa-chevron-right text-[10px] text-slate-400 rtl:rotate-180"></i>
+            </a>
+
+            <!-- TESTIMONIALS -->
+            <a href="testimonials.html" class="flex items-center justify-between py-1.5 text-slate-900 dark:text-white hover:text-blue-600 dark:hover:text-blue-400 transition-colors">
+                <span class="flex items-center gap-2.5"><i class="fa-solid fa-star text-amber-400 text-xs"></i> Testimonials</span>
+                <i class="fa-solid fa-chevron-right text-[10px] text-slate-400 rtl:rotate-180"></i>
+            </a>
+
+            <!-- TRACK LIVE REPAIR -->
+            <a href="track-repair.html" class="flex items-center justify-between py-2 px-3.5 rounded-xl bg-emerald-50 dark:bg-emerald-950/50 text-emerald-600 dark:text-emerald-400 font-black border border-emerald-200 dark:border-emerald-800/60">
+                <span class="flex items-center gap-2.5">
+                    <span class="relative flex h-2 w-2">
+                        <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
+                        <span class="relative inline-flex rounded-full h-2 w-2 bg-emerald-500"></span>
+                    </span>
+                    Track Live Repair
+                </span>
+                <span class="px-2 py-0.5 rounded-full text-[9px] bg-emerald-100 dark:bg-emerald-900/60 text-emerald-700 dark:text-emerald-300">Live GPS</span>
+            </a>
+
+            <!-- DASHBOARD ACCORDION -->
+            <div>
+                <button onclick="toggleMobileDashboardSubmenu()" type="button" class="w-full flex items-center justify-between py-1.5 text-purple-600 dark:text-purple-400 hover:underline focus:outline-none">
+                    <span class="flex items-center gap-2.5"><i class="fa-solid fa-gauge text-purple-500 text-xs"></i> Dashboard</span>
+                    <i id="drawerDashboardIcon" class="fa-solid fa-chevron-down text-[10px] text-purple-400 transition-transform duration-200"></i>
+                </button>
+                <div id="drawerDashboardSubmenu" class="hidden pl-6 pt-2 pb-1 space-y-2 border-l-2 border-purple-200 dark:border-purple-900/50 ml-2 mt-1">
+                    <a href="admin-dashboard.html" class="flex items-center justify-between py-1 text-xs font-bold text-purple-600 dark:text-purple-400 hover:underline">
+                        <span class="flex items-center gap-2"><i class="fa-solid fa-user-shield text-purple-500 text-[10px]"></i> Admin Dashboard</span>
+                    </a>
+                    <a href="user-dashboard.html" class="flex items-center justify-between py-1 text-xs font-bold text-blue-600 dark:text-blue-400 hover:underline">
+                        <span class="flex items-center gap-2"><i class="fa-solid fa-user text-blue-500 text-[10px]"></i> User Dashboard</span>
+                    </a>
+                </div>
+            </div>
+
+        </div>
+
+        <!-- Drawer Footer Controls -->
+        <div class="border-t border-slate-100 dark:border-slate-800 pt-4 space-y-3">
+            
+            <div class="flex items-center justify-between py-1">
+                <span class="text-xs font-bold text-slate-700 dark:text-slate-300">Dark Mode</span>
+                <button id="drawerThemeBtn" onclick="toggleTheme()" type="button" class="w-8 h-8 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-slate-700 dark:text-slate-200 flex items-center justify-center transition-colors">
+                    <i id="drawerThemeIcon" class="fa-solid fa-moon text-indigo-500 text-xs"></i>
+                </button>
+            </div>
+
+            <div class="flex items-center justify-between py-1">
+                <span class="text-xs font-bold text-slate-700 dark:text-slate-300">RTL Layout</span>
+                <button id="drawerRTLBtn" onclick="toggleRTL()" type="button" class="w-8 h-8 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-slate-700 dark:text-slate-200 flex items-center justify-center transition-colors">
+                    <i class="fa-solid fa-right-left text-blue-600 text-xs"></i>
+                </button>
+            </div>
+
+            <a href="login.html" class="w-full py-3 rounded-xl font-extrabold text-xs text-white bg-gradient-to-r from-blue-600 via-blue-500 to-cyan-500 hover:opacity-95 shadow-md shadow-blue-500/20 flex items-center justify-center gap-2 transition-all">
+                <i class="fa-solid fa-right-to-bracket"></i>
+                <span>Login</span>
+            </a>
+        </div>
+
+    </div>
+
+    <!-- ================= MAIN CONTENT (7 COMPLETELY DIFFERENT DESIGN LAYOUTS) ================= -->
+    <main class="flex-grow space-y-0">
+
+        <!-- ================= SECTION 1: SERVICES HERO (HERO SPLIT GLASSMORPHIC DESIGN) ================= -->
+        <section id="serv-hero" class="min-h-[92vh] relative flex items-center justify-center bg-cover bg-center text-white px-4 sm:px-6 lg:px-8 pt-24 pb-20 overflow-hidden" style="background-image: linear-gradient(to bottom, rgba(2,6,23,0.85), rgba(15,23,42,0.95)), url('images/services_hero_bg.svg');">
+            <div class="max-w-7xl mx-auto w-full grid grid-cols-1 lg:grid-cols-12 gap-12 items-center relative z-10">
+                <!-- Hero Left Content -->
+                <div class="lg:col-span-7 space-y-8 text-left rtl:text-right">
+                    <div class="inline-flex items-center gap-2.5 px-4 py-2 rounded-full text-xs font-black bg-blue-500/20 text-blue-300 border border-blue-400/30 backdrop-blur-md">
+                        <i class="fa-solid fa-screwdriver-wrench text-emerald-400 text-sm"></i>
+                        <span>All-in-One Appliance Restoration</span>
+                    </div>
+
+                    <!-- Required Heading -->
+                    <h1 class="text-3xl sm:text-5xl lg:text-6xl font-black text-white tracking-tight leading-tight">
+                        “Complete Appliance Repair Services for Your Home”
+                    </h1>
+
+                    <!-- Required Description -->
+                    <p class="text-slate-200 text-sm sm:text-base lg:text-lg leading-relaxed font-normal">
+                        “From everyday appliance faults to complex breakdowns, our technicians provide reliable repair solutions at your doorstep.”
+                    </p>
+
+                    <!-- Trust Stats Row -->
+                    <div class="grid grid-cols-3 gap-4 pt-2 border-t border-white/10 text-xs">
+                        <div>
+                            <div class="text-xl font-black text-blue-400">100%</div>
+                            <div class="text-slate-400 text-[11px]">OEM Parts</div>
+                        </div>
+                        <div>
+                            <div class="text-xl font-black text-emerald-400">30 Min</div>
+                            <div class="text-slate-400 text-[11px]">Emergency Response</div>
+                        </div>
+                        <div>
+                            <div class="text-xl font-black text-amber-400">90 Days</div>
+                            <div class="text-slate-400 text-[11px]">Warranty Cover</div>
+                        </div>
+                    </div>
+
+                    <!-- Required Buttons -->
+                    <div class="flex flex-wrap items-center gap-4 pt-2">
+                        <button onclick="scrollToSection('serv-book')" class="px-8 py-4 rounded-2xl font-extrabold text-xs text-white bg-blue-600 hover:bg-blue-500 shadow-2xl shadow-blue-600/40 transition-all transform hover:-translate-y-0.5 flex items-center gap-2">
+                            <i class="fa-solid fa-calendar-check"></i>
+                            <span>Book a Service</span>
+                        </button>
+                        <button onclick="scrollToSection('serv-cooling')" class="px-8 py-4 rounded-2xl font-extrabold text-xs text-white bg-white/10 hover:bg-white/20 backdrop-blur-md border border-white/25 transition-all flex items-center gap-2">
+                            <i class="fa-solid fa-magnifying-glass text-emerald-400"></i>
+                            <span>Find Your Appliance</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Hero Right Card Badge -->
+                <div class="lg:col-span-5 relative">
+                    <div class="bg-slate-900/80 backdrop-blur-xl p-4 rounded-3xl border border-slate-700 shadow-2xl space-y-4">
+                        <img src="./images/bg3.jpg" alt="Technician Service Banner" class="w-full h-64 object-cover rounded-2xl">
+                        <div class="p-4 bg-slate-950/90 rounded-xl border border-slate-800 flex items-center justify-between text-xs">
+                            <div class="flex items-center gap-3">
+                                <span class="relative flex h-3 w-3">
+                                    <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
+                                    <span class="relative inline-flex rounded-full h-3 w-3 bg-emerald-500"></span>
+                                </span>
+                                <div>
+                                    <div class="font-bold text-white">Live Service Dispatch</div>
+                                    <div class="text-[11px] text-slate-400">14 Mobile Units Active</div>
+                                </div>
+                            </div>
+                            <span class="px-3 py-1 rounded-full bg-emerald-500/20 text-emerald-300 font-extrabold text-[10px] border border-emerald-500/30">ONLINE</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+
+        <!-- ================= SECTION 2: COOLING APPLIANCE SERVICES (4-COLUMN FEATURE CARDS DESIGN) ================= -->
+        <section id="serv-cooling" class="py-24 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-16 space-y-3">
+                <span class="text-xs font-bold text-sky-600 dark:text-sky-400 uppercase tracking-widest bg-sky-50 dark:bg-sky-950/60 px-3.5 py-1.5 rounded-full border border-sky-200 dark:border-sky-800">Temperature Control</span>
+                <h2 class="text-2xl sm:text-4xl font-black text-slate-900 dark:text-white tracking-tight">Cooling Appliance Services</h2>
+                <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-300">
+                    Comprehensive repair solutions for refrigerators, freezers, air conditioners, and water dispensers.
+                </p>
+            </div>
+
+            <!-- 4 Cooling Service Cards Row -->
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+                <!-- Refrigerator Repair -->
+                <div class="bg-white dark:bg-slate-900 rounded-3xl border border-slate-200/90 dark:border-slate-800 shadow-md hover:shadow-2xl transition-all p-5 space-y-4 flex flex-col justify-between group hover:-translate-y-1">
+                    <div class="space-y-4">
+                        <div class="relative overflow-hidden rounded-2xl bg-slate-950 border border-slate-800">
+                            <img src="./images/Refrigerator Repai.jpg" alt="Refrigerator Repair" class="w-full h-44 object-cover group-hover:scale-105 transition-transform duration-300">
+                            <span class="absolute top-3 left-3 bg-sky-600 text-white font-extrabold text-[10px] px-2.5 py-1 rounded-full uppercase tracking-wider">Cooling</span>
+                        </div>
+                        <h3 class="font-extrabold text-base text-slate-900 dark:text-white flex items-center gap-2">
+                            <i class="fa-solid fa-snowflake text-sky-500"></i> Refrigerator Repair
+                        </h3>
+                        <p class="text-xs text-slate-500 dark:text-slate-400 leading-relaxed">
+                            Compressor sealed loop diagnostics, Freon recharging, thermostat fixes, and door seal replacement.
+                        </p>
+                    </div>
+                    <button onclick="scrollToSection('serv-book')" class="w-full py-3 rounded-2xl bg-sky-600 hover:bg-sky-500 text-white font-extrabold text-xs shadow-md shadow-sky-600/30 transition-all flex items-center justify-center gap-2">
+                        <span>Book Repair</span>
+                        <i class="fa-solid fa-arrow-right text-[10px] rtl-flip"></i>
+                    </button>
+                </div>
+
+                <!-- Freezer Repair -->
+                <div class="bg-white dark:bg-slate-900 rounded-3xl border border-slate-200/90 dark:border-slate-800 shadow-md hover:shadow-2xl transition-all p-5 space-y-4 flex flex-col justify-between group hover:-translate-y-1">
+                    <div class="space-y-4">
+                        <div class="relative overflow-hidden rounded-2xl bg-slate-950 border border-slate-800">
+                            <img src="./images/Freezer Repair.jpg" alt="Freezer Repair" class="w-full h-44 object-cover group-hover:scale-105 transition-transform duration-300">
+                            <span class="absolute top-3 left-3 bg-cyan-600 text-white font-extrabold text-[10px] px-2.5 py-1 rounded-full uppercase tracking-wider">Deep Freeze</span>
+                        </div>
+                        <h3 class="font-extrabold text-base text-slate-900 dark:text-white flex items-center gap-2">
+                            <i class="fa-solid fa-icicles text-cyan-500"></i> Freezer Repair
+                        </h3>
+                        <p class="text-xs text-slate-500 dark:text-slate-400 leading-relaxed">
+                            Defrost timer servicing, ice buildup elimination, temperature sensor replacement, and fan motor repair.
+                        </p>
+                    </div>
+                    <button onclick="scrollToSection('serv-book')" class="w-full py-3 rounded-2xl bg-cyan-600 hover:bg-cyan-500 text-white font-extrabold text-xs shadow-md shadow-cyan-600/30 transition-all flex items-center justify-center gap-2">
+                        <span>Book Repair</span>
+                        <i class="fa-solid fa-arrow-right text-[10px] rtl-flip"></i>
+                    </button>
+                </div>
+
+                <!-- Air Conditioner Repair -->
+                <div class="bg-white dark:bg-slate-900 rounded-3xl border border-slate-200/90 dark:border-slate-800 shadow-md hover:shadow-2xl transition-all p-5 space-y-4 flex flex-col justify-between group hover:-translate-y-1">
+                    <div class="space-y-4">
+                        <div class="relative overflow-hidden rounded-2xl bg-slate-950 border border-slate-800">
+                            <img src="./images/Air Conditioner Repair.jpg" alt="Air Conditioner Repair" class="w-full h-44 object-cover group-hover:scale-105 transition-transform duration-300">
+                            <span class="absolute top-3 left-3 bg-blue-600 text-white font-extrabold text-[10px] px-2.5 py-1 rounded-full uppercase tracking-wider">HVAC & AC</span>
+                        </div>
+                        <h3 class="font-extrabold text-base text-slate-900 dark:text-white flex items-center gap-2">
+                            <i class="fa-solid fa-wind text-blue-500"></i> Air Conditioner Repair
+                        </h3>
+                        <p class="text-xs text-slate-500 dark:text-slate-400 leading-relaxed">
+                            Inverter PCB module repairs, coil chemical washing, gas pressure balancing, and airflow optimization.
+                        </p>
+                    </div>
+                    <button onclick="scrollToSection('serv-book')" class="w-full py-3 rounded-2xl bg-blue-600 hover:bg-blue-500 text-white font-extrabold text-xs shadow-md shadow-blue-600/30 transition-all flex items-center justify-center gap-2">
+                        <span>Book Repair</span>
+                        <i class="fa-solid fa-arrow-right text-[10px] rtl-flip"></i>
+                    </button>
+                </div>
+
+                <!-- Water Cooler Repair -->
+                <div class="bg-white dark:bg-slate-900 rounded-3xl border border-slate-200/90 dark:border-slate-800 shadow-md hover:shadow-2xl transition-all p-5 space-y-4 flex flex-col justify-between group hover:-translate-y-1">
+                    <div class="space-y-4">
+                        <div class="relative overflow-hidden rounded-2xl bg-slate-950 border border-slate-800">
+                            <img src="./images/Water Cooler Repair.jpg" alt="Water Cooler Repair" class="w-full h-44 object-cover group-hover:scale-105 transition-transform duration-300">
+                            <span class="absolute top-3 left-3 bg-teal-600 text-white font-extrabold text-[10px] px-2.5 py-1 rounded-full uppercase tracking-wider">Hydration</span>
+                        </div>
+                        <h3 class="font-extrabold text-base text-slate-900 dark:text-white flex items-center gap-2">
+                            <i class="fa-solid fa-glass-water text-teal-500"></i> Water Cooler Repair
+                        </h3>
+                        <p class="text-xs text-slate-500 dark:text-slate-400 leading-relaxed">
+                            Dispenser tap leak fixes, cooling tank sterilization, thermostat tuning, and internal pump repairs.
+                        </p>
+                    </div>
+                    <button onclick="scrollToSection('serv-book')" class="w-full py-3 rounded-2xl bg-teal-600 hover:bg-teal-500 text-white font-extrabold text-xs shadow-md shadow-teal-600/30 transition-all flex items-center justify-center gap-2">
+                        <span>Book Repair</span>
+                        <i class="fa-solid fa-arrow-right text-[10px] rtl-flip"></i>
+                    </button>
+                </div>
+            </div>
+        </section>
+
+
+        <!-- ================= SECTION 3: KITCHEN APPLIANCE SERVICES (BENTO GRID DESIGN) ================= -->
+        <section id="serv-kitchen" class="py-24 bg-slate-100 dark:bg-slate-900/50 border-y border-slate-200/80 dark:border-slate-800">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
+                <!-- Section Header -->
+                <div class="flex flex-col md:flex-row md:items-end justify-between gap-6">
+                    <div class="space-y-2 max-w-2xl">
+                        <span class="text-xs font-bold text-amber-600 dark:text-amber-400 uppercase tracking-widest bg-amber-50 dark:bg-amber-950/60 px-3.5 py-1.5 rounded-full border border-amber-200 dark:border-amber-800">Cooking & Culinary Systems</span>
+                        <h2 class="text-2xl sm:text-4xl font-black text-slate-900 dark:text-white tracking-tight">Kitchen Appliance Services</h2>
+                        <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-300">
+                            Specialized repair solutions for cooking appliances, dishwashers, microwaves, and ventilation hoods.
+                        </p>
+                    </div>
+                    <div>
+                        <button onclick="scrollToSection('serv-book')" class="px-8 py-4 rounded-2xl font-extrabold text-xs text-white bg-amber-600 hover:bg-amber-500 shadow-xl shadow-amber-600/30 transition-all flex items-center gap-2">
+                            <i class="fa-solid fa-utensils"></i>
+                            <span>Book Kitchen Appliance Service</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Asymmetric Bento Grid Showcase -->
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+                    <!-- Left Featured Kitchen Showcase Image Box -->
+                    <div class="lg:col-span-5 bg-slate-950 rounded-3xl p-4 border border-slate-800 shadow-2xl relative overflow-hidden flex flex-col justify-between">
+                        <img src="./images/Kitchen Appliance Services.jpg" alt="Kitchen Appliance Repair Showcase" class="w-full h-full object-cover rounded-2xl opacity-90">
+                        <div class="absolute bottom-6 left-6 right-6 p-4 rounded-2xl bg-slate-900/90 backdrop-blur-md border border-slate-800 text-white text-xs space-y-1">
+                            <div class="font-extrabold text-amber-400 flex items-center gap-2">
+                                <i class="fa-solid fa-shield-cat text-sm"></i> Certified Kitchen Technicians
+                            </div>
+                            <div class="text-[11px] text-slate-300">All major built-in range & microwave brands serviced.</div>
+                        </div>
+                    </div>
+
+                    <!-- Right 5 Appliance Bento Grid Tiles -->
+                    <div class="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-4">
+                        <!-- Microwave Tile -->
+                        <div class="p-6 rounded-3xl bg-white dark:bg-slate-900 border border-slate-200/90 dark:border-slate-800 shadow-sm space-y-3">
+                            <div class="w-10 h-10 rounded-2xl bg-amber-50 dark:bg-slate-800 text-amber-500 flex items-center justify-center text-lg">
+                                <i class="fa-solid fa-wave-square"></i>
+                            </div>
+                            <h3 class="font-extrabold text-slate-900 dark:text-white text-sm">Microwave Repair</h3>
+                            <p class="text-xs text-slate-500 dark:text-slate-400 leading-relaxed">Magnetron tube testing, high-voltage diode replacement, door safety latch, & touchpad fixes.</p>
+                        </div>
+
+                        <!-- Oven Tile -->
+                        <div class="p-6 rounded-3xl bg-white dark:bg-slate-900 border border-slate-200/90 dark:border-slate-800 shadow-sm space-y-3">
+                            <div class="w-10 h-10 rounded-2xl bg-orange-50 dark:bg-slate-800 text-orange-500 flex items-center justify-center text-lg">
+                                <i class="fa-solid fa-fire"></i>
+                            </div>
+                            <h3 class="font-extrabold text-slate-900 dark:text-white text-sm">Oven Repair</h3>
+                            <p class="text-xs text-slate-500 dark:text-slate-400 leading-relaxed">Bake element replacement, convection fan servicing, & digital temperature calibration.</p>
+                        </div>
+
+                        <!-- Dishwasher Tile -->
+                        <div class="p-6 rounded-3xl bg-white dark:bg-slate-900 border border-slate-200/90 dark:border-slate-800 shadow-sm space-y-3">
+                            <div class="w-10 h-10 rounded-2xl bg-emerald-50 dark:bg-slate-800 text-emerald-500 flex items-center justify-center text-lg">
+                                <i class="fa-solid fa-spray-can-sparkles"></i>
+                            </div>
+                            <h3 class="font-extrabold text-slate-900 dark:text-white text-sm">Dishwasher Repair</h3>
+                            <p class="text-xs text-slate-500 dark:text-slate-400 leading-relaxed">High-pressure wash pump servicing, spray arm clearing, & automatic drain valve fixes.</p>
+                        </div>
+
+                        <!-- Electric Stove Tile -->
+                        <div class="p-6 rounded-3xl bg-white dark:bg-slate-900 border border-slate-200/90 dark:border-slate-800 shadow-sm space-y-3">
+                            <div class="w-10 h-10 rounded-2xl bg-blue-50 dark:bg-slate-800 text-blue-500 flex items-center justify-center text-lg">
+                                <i class="fa-solid fa-bolt"></i>
+                            </div>
+                            <h3 class="font-extrabold text-slate-900 dark:text-white text-sm">Electric Stove Repair</h3>
+                            <p class="text-xs text-slate-500 dark:text-slate-400 leading-relaxed">Induction coil wiring overhaul, ceramic glass cooktop replacement, & burner control switches.</p>
+                        </div>
+
+                        <!-- Chimney Tile Span 2 -->
+                        <div class="sm:col-span-2 p-6 rounded-3xl bg-white dark:bg-slate-900 border border-slate-200/90 dark:border-slate-800 shadow-sm flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+                            <div class="flex items-center gap-4">
+                                <div class="w-12 h-12 rounded-2xl bg-purple-50 dark:bg-slate-800 text-purple-500 flex items-center justify-center text-xl shrink-0">
+                                    <i class="fa-solid fa-fan"></i>
+                                </div>
+                                <div class="space-y-1">
+                                    <h3 class="font-extrabold text-slate-900 dark:text-white text-sm">Chimney Repair</h3>
+                                    <p class="text-xs text-slate-500 dark:text-slate-400">Blower motor cleaning, filter replacement, & high-suction intake motor repairs.</p>
+                                </div>
+                            </div>
+                            <button onclick="scrollToSection('serv-book')" class="px-5 py-2.5 rounded-xl bg-purple-50 dark:bg-slate-800 text-purple-600 dark:text-purple-400 font-extrabold text-xs hover:bg-purple-600 hover:text-white transition-colors shrink-0">
+                                Book Chimney
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+
+        <!-- ================= SECTION 4: LAUNDRY APPLIANCE SERVICES (STEP-BY-STEP DIAGNOSTIC WORKFLOW DESIGN) ================= -->
+        <section id="serv-laundry" class="py-24 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+                <!-- Content Left -->
+                <div class="lg:col-span-7 space-y-6">
+                    <div class="space-y-2">
+                        <span class="text-xs font-bold text-emerald-600 dark:text-emerald-400 uppercase tracking-widest bg-emerald-50 dark:bg-emerald-950/60 px-3.5 py-1.5 rounded-full border border-emerald-200 dark:border-emerald-800">Garment Care Systems</span>
+                        <h2 class="text-2xl sm:text-4xl font-black text-slate-900 dark:text-white tracking-tight">Laundry Appliance Services</h2>
+                        <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-300">
+                            Expert technician solutions for washing machines, tumble dryers, washer-dryer combos, and drainage problems.
+                        </p>
+                    </div>
+
+                    <!-- 5 Vertical Workflow Process Steps -->
+                    <div class="space-y-3 text-xs">
+                        <div class="flex items-center gap-4 p-4 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200/90 dark:border-slate-800 shadow-sm">
+                            <span class="w-8 h-8 rounded-xl bg-emerald-500 text-white font-extrabold flex items-center justify-center shrink-0">1</span>
+                            <div class="flex-grow">
+                                <div class="font-extrabold text-slate-900 dark:text-white text-sm">Washing Machine Repair</div>
+                                <div class="text-slate-500 dark:text-slate-400 text-[11px]">Direct-drive motor balancing, tub bearing replacement, & electronic control board fixes.</div>
+                            </div>
+                        </div>
+
+                        <div class="flex items-center gap-4 p-4 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200/90 dark:border-slate-800 shadow-sm">
+                            <span class="w-8 h-8 rounded-xl bg-blue-500 text-white font-extrabold flex items-center justify-center shrink-0">2</span>
+                            <div class="flex-grow">
+                                <div class="font-extrabold text-slate-900 dark:text-white text-sm">Dryer Repair</div>
+                                <div class="text-slate-500 dark:text-slate-400 text-[11px]">Heating element coil replacement, thermal fuse servicing, & belt pulley tuning.</div>
+                            </div>
+                        </div>
+
+                        <div class="flex items-center gap-4 p-4 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200/90 dark:border-slate-800 shadow-sm">
+                            <span class="w-8 h-8 rounded-xl bg-purple-500 text-white font-extrabold flex items-center justify-center shrink-0">3</span>
+                            <div class="flex-grow">
+                                <div class="font-extrabold text-slate-900 dark:text-white text-sm">Washer-Dryer Repair</div>
+                                <div class="text-slate-500 dark:text-slate-400 text-[11px]">All-in-one combo machine telemetry diagnostics & condenser duct cleaning.</div>
+                            </div>
+                        </div>
+
+                        <div class="flex items-center gap-4 p-4 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200/90 dark:border-slate-800 shadow-sm">
+                            <span class="w-8 h-8 rounded-xl bg-amber-500 text-white font-extrabold flex items-center justify-center shrink-0">4</span>
+                            <div class="flex-grow">
+                                <div class="font-extrabold text-slate-900 dark:text-white text-sm">Spin & Drain Problems</div>
+                                <div class="text-slate-500 dark:text-slate-400 text-[11px]">High-RPM spin balance correction & drain pump impeller unblocking.</div>
+                            </div>
+                        </div>
+
+                        <div class="flex items-center gap-4 p-4 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200/90 dark:border-slate-800 shadow-sm">
+                            <span class="w-8 h-8 rounded-xl bg-cyan-500 text-white font-extrabold flex items-center justify-center shrink-0">5</span>
+                            <div class="flex-grow">
+                                <div class="font-extrabold text-slate-900 dark:text-white text-sm">Water Leakage Problems</div>
+                                <div class="text-slate-500 dark:text-slate-400 text-[11px]">Door gasket seal replacement, water inlet valve fixes, & hose joint sealing.</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Required Common Laundry Problems Box -->
+                    <div class="p-4 rounded-2xl bg-emerald-50 dark:bg-emerald-950/60 border border-emerald-200 dark:border-emerald-800 text-emerald-900 dark:text-emerald-300 text-xs font-bold space-y-1">
+                        <div class="text-[10px] uppercase tracking-wider text-emerald-600 dark:text-emerald-400">Common laundry problems:</div>
+                        <div class="text-sm">Noise • Leakage • Not Starting • Poor Spinning • Drainage Issues</div>
+                    </div>
+
+                    <!-- Required CTA -->
+                    <div class="pt-2">
+                        <button onclick="scrollToSection('serv-book')" class="px-8 py-4 rounded-2xl font-extrabold text-xs text-white bg-emerald-600 hover:bg-emerald-500 shadow-xl shadow-emerald-600/30 transition-all flex items-center gap-2">
+                            <i class="fa-solid fa-shirt"></i>
+                            <span>Request Laundry Repair</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Unique Laundry Image Right -->
+                <div class="lg:col-span-5 h-full flex flex-col justify-center">
+                    <div class="p-2.5 bg-gradient-to-tr from-emerald-500/20 to-teal-500/10 rounded-3xl border border-emerald-500/20 shadow-2xl h-full flex">
+                        <img src="./images/Technician Working on Washing Machine Unit.jpg" alt="Technician Working on Washing Machine Unit" class="w-full h-full min-h-[480px] lg:min-h-[580px] rounded-2xl object-cover shadow-xl">
+                    </div>
+                </div>
+            </div>
+        </section>
+
+
+        <!-- ================= SECTION 5: ENTERTAINMENT & SMART APPLIANCE SERVICES (DARK TECH RADAR HUB DESIGN) ================= -->
+        <section id="serv-smart" class="py-24 bg-gradient-to-b from-indigo-950 via-slate-950 to-slate-950 text-white border-y border-indigo-900/50 overflow-hidden relative">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12 relative z-10">
+                <!-- Header -->
+                <div class="text-center max-w-3xl mx-auto space-y-3">
+                    <span class="text-xs font-bold text-indigo-400 uppercase tracking-widest bg-indigo-900/60 px-3.5 py-1.5 rounded-full border border-indigo-700">Digital Telemetry & IoT</span>
+                    <h2 class="text-2xl sm:text-4xl font-black text-white tracking-tight">Entertainment & Smart Appliance Services</h2>
+                    <p class="text-xs sm:text-sm text-slate-300">
+                        Diagnostics and repairs for Smart TVs, home theaters, sound systems, and IoT connected appliances.
+                    </p>
+                </div>
+
+                <!-- Futuristic Smart Electronics Hub -->
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+                    <!-- Left Diagnostic Screen Graphic -->
+                    <div class="lg:col-span-5 flex justify-center">
+                        <div class="w-full max-w-md sm:max-w-lg lg:max-w-md">
+                            <div class="p-2.5 bg-slate-900 rounded-3xl border border-indigo-500/40 shadow-2xl">
+                                <img src="./images/Technician Working on smart tv.jpg" alt="Technician Diagnosing Modern Smart TV and Electronics" class="w-full h-72 sm:h-96 lg:h-[440px] rounded-2xl object-cover">
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Right 5 Smart Appliance Diagnostic Cards -->
+                    <div class="lg:col-span-7 space-y-4">
+                        <div class="p-4 rounded-2xl bg-slate-900/90 border border-slate-800 flex flex-row items-center justify-between gap-3">
+                            <div class="flex items-center gap-3 min-w-0 flex-1">
+                                <div class="w-10 h-10 rounded-xl bg-indigo-500/20 text-indigo-400 flex items-center justify-center text-lg shrink-0">
+                                    <i class="fa-solid fa-tv"></i>
+                                </div>
+                                <div class="min-w-0 flex-1">
+                                    <div class="font-extrabold text-sm text-white">Television Repair</div>
+                                    <div class="text-[11px] text-slate-400 leading-snug">OLED/QLED backlight replacement & power board fixes.</div>
+                                </div>
+                            </div>
+                            <span class="px-2.5 py-1 rounded-full bg-emerald-500/20 text-emerald-400 text-[10px] font-black shrink-0 whitespace-nowrap">ACTIVE</span>
+                        </div>
+
+                        <div class="p-4 rounded-2xl bg-slate-900/90 border border-slate-800 flex flex-row items-center justify-between gap-3">
+                            <div class="flex items-center gap-3 min-w-0 flex-1">
+                                <div class="w-10 h-10 rounded-xl bg-sky-500/20 text-sky-400 flex items-center justify-center text-lg shrink-0">
+                                    <i class="fa-solid fa-wifi"></i>
+                                </div>
+                                <div class="min-w-0 flex-1">
+                                    <div class="font-extrabold text-sm text-white">Smart TV Issues</div>
+                                    <div class="text-[11px] text-slate-400 leading-snug">Wi-Fi card module reflashing & OS firmware restoration.</div>
+                                </div>
+                            </div>
+                            <span class="px-2.5 py-1 rounded-full bg-emerald-500/20 text-emerald-400 text-[10px] font-black shrink-0 whitespace-nowrap">ACTIVE</span>
+                        </div>
+
+                        <div class="p-4 rounded-2xl bg-slate-900/90 border border-slate-800 flex flex-row items-center justify-between gap-3">
+                            <div class="flex items-center gap-3 min-w-0 flex-1">
+                                <div class="w-10 h-10 rounded-xl bg-purple-500/20 text-purple-400 flex items-center justify-center text-lg shrink-0">
+                                    <i class="fa-solid fa-sliders"></i>
+                                </div>
+                                <div class="min-w-0 flex-1">
+                                    <div class="font-extrabold text-sm text-white">Home Theater Problems</div>
+                                    <div class="text-[11px] text-slate-400 leading-snug">Surround sound AV receiver & subwoofer channel tuning.</div>
+                                </div>
+                            </div>
+                            <span class="px-2.5 py-1 rounded-full bg-emerald-500/20 text-emerald-400 text-[10px] font-black shrink-0 whitespace-nowrap">ACTIVE</span>
+                        </div>
+
+                        <div class="p-4 rounded-2xl bg-slate-900/90 border border-slate-800 flex flex-row items-center justify-between gap-3">
+                            <div class="flex items-center gap-3 min-w-0 flex-1">
+                                <div class="w-10 h-10 rounded-xl bg-emerald-500/20 text-emerald-400 flex items-center justify-center text-lg shrink-0">
+                                    <i class="fa-solid fa-microchip"></i>
+                                </div>
+                                <div class="min-w-0 flex-1">
+                                    <div class="font-extrabold text-sm text-white">Smart Diagnostics</div>
+                                    <div class="text-[11px] text-slate-400 leading-snug">IoT sensor calibration & mobile app pairing repair.</div>
+                                </div>
+                            </div>
+                            <span class="px-2.5 py-1 rounded-full bg-emerald-500/20 text-emerald-400 text-[10px] font-black shrink-0 whitespace-nowrap">ACTIVE</span>
+                        </div>
+
+                        <div class="p-4 rounded-2xl bg-slate-900/90 border border-slate-800 flex flex-row items-center justify-between gap-3">
+                            <div class="flex items-center gap-3 min-w-0 flex-1">
+                                <div class="w-10 h-10 rounded-xl bg-cyan-500/20 text-cyan-400 flex items-center justify-center text-lg shrink-0">
+                                    <i class="fa-solid fa-tower-cell"></i>
+                                </div>
+                                <div class="min-w-0 flex-1">
+                                    <div class="font-extrabold text-sm text-white">Remote & Connectivity Issues</div>
+                                    <div class="text-[11px] text-slate-400 leading-snug">IR receiver sensor & Bluetooth remote pairing repair.</div>
+                                </div>
+                            </div>
+                            <span class="px-2.5 py-1 rounded-full bg-emerald-500/20 text-emerald-400 text-[10px] font-black shrink-0 whitespace-nowrap">ACTIVE</span>
+                        </div>
+
+                        <!-- Required CTA -->
+                        <div class="pt-2">
+                            <button onclick="scrollToSection('serv-book')" class="w-full py-4 rounded-2xl font-extrabold text-xs text-white bg-indigo-600 hover:bg-indigo-500 shadow-xl shadow-indigo-600/30 transition-all flex items-center justify-center gap-2">
+                                <i class="fa-solid fa-display"></i>
+                                <span>Get Smart Appliance Support</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+
+        <!-- ================= SECTION 6: SPECIALIZED REPAIR SERVICES (ACCORDION MATRIX DESIGN) ================= -->
+        <section id="serv-specialized" class="py-24 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+                <!-- Content Left -->
+                <div class="lg:col-span-7 space-y-6">
+                    <div class="space-y-2">
+                        <span class="text-xs font-bold text-purple-600 dark:text-purple-400 uppercase tracking-widest bg-purple-50 dark:bg-purple-950/60 px-3.5 py-1.5 rounded-full border border-purple-200 dark:border-purple-800">Custom Appliance Fixes</span>
+                        <h2 class="text-2xl sm:text-4xl font-black text-slate-900 dark:text-white tracking-tight">Specialized Repair Services</h2>
+                        <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-300">
+                            Professional repair and maintenance solutions for niche, water purification, and small countertop appliances.
+                        </p>
+                    </div>
+
+                    <!-- 5 Accordion-style List Rows -->
+                    <div class="space-y-3 text-xs">
+                        <div class="p-4 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200/90 dark:border-slate-800 shadow-sm flex items-center justify-between">
+                            <div class="flex items-center gap-3 font-extrabold text-slate-900 dark:text-white text-sm">
+                                <i class="fa-solid fa-filter text-sky-500"></i> Water Purifier Repair
+                            </div>
+                            <span class="text-[11px] text-slate-500 dark:text-slate-400 font-normal">RO membrane & UV lamp</span>
+                        </div>
+
+                        <div class="p-4 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200/90 dark:border-slate-800 shadow-sm flex items-center justify-between">
+                            <div class="flex items-center gap-3 font-extrabold text-slate-900 dark:text-white text-sm">
+                                <i class="fa-solid fa-wind text-purple-500"></i> Vacuum Cleaner Repair
+                            </div>
+                            <span class="text-[11px] text-slate-500 dark:text-slate-400 font-normal">Suction motor & HEPA filter</span>
+                        </div>
+
+                        <div class="p-4 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200/90 dark:border-slate-800 shadow-sm flex items-center justify-between">
+                            <div class="flex items-center gap-3 font-extrabold text-slate-900 dark:text-white text-sm">
+                                <i class="fa-solid fa-fan text-cyan-500"></i> Air Cooler Repair
+                            </div>
+                            <span class="text-[11px] text-slate-500 dark:text-slate-400 font-normal">Submersible pump & pad replacement</span>
+                        </div>
+
+                        <div class="p-4 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200/90 dark:border-slate-800 shadow-sm flex items-center justify-between">
+                            <div class="flex items-center gap-3 font-extrabold text-slate-900 dark:text-white text-sm">
+                                <i class="fa-solid fa-mug-hot text-amber-500"></i> Coffee Machine Repair
+                            </div>
+                            <span class="text-[11px] text-slate-500 dark:text-slate-400 font-normal">Thermoblock boiler & pressure pump</span>
+                        </div>
+
+                        <div class="p-4 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200/90 dark:border-slate-800 shadow-sm flex items-center justify-between">
+                            <div class="flex items-center gap-3 font-extrabold text-slate-900 dark:text-white text-sm">
+                                <i class="fa-solid fa-plug text-pink-500"></i> Small Appliance Repair
+                            </div>
+                            <span class="text-[11px] text-slate-500 dark:text-slate-400 font-normal">Mixer, toaster, & kettle fixes</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Unique Image Right -->
+                <div class="lg:col-span-5">
+                    <img src="./images/Diagnostic Tools on Small Appliances.jpg" alt="Technician Working with Diagnostic Tools on Small Appliances" class="w-full h-auto rounded-3xl border border-slate-200 dark:border-slate-800 shadow-2xl">
+                </div>
+            </div>
+        </section>
+
+
+        <!-- ================= SECTION 7: CHOOSE YOUR SERVICE & BOOK (FLOATING GLASSMORPHIC BOOKING HUB DESIGN) ================= -->
+        <section id="serv-book" class="min-h-[90vh] relative flex items-center justify-center bg-cover bg-center text-white px-4 sm:px-6 lg:px-8 py-20 overflow-hidden" style="background-image: linear-gradient(to bottom, rgba(3,7,18,0.85), rgba(15,23,42,0.95)), url('images/services_technician_homeowner.svg');">
+            <div class="max-w-4xl mx-auto w-full space-y-8 relative z-10">
+                <!-- Heading & Description -->
+                <div class="text-center space-y-3">
+                    <span class="inline-block px-4 py-1.5 rounded-full text-xs font-black bg-blue-500/20 text-blue-300 border border-blue-400/30">
+                        ⚡ Service Booking Portal
+                    </span>
+                    <h2 class="text-3xl sm:text-5xl font-black text-white tracking-tight">
+                        “Tell Us What Needs Fixing.”
+                    </h2>
+                    <p class="text-slate-300 text-xs sm:text-sm max-w-2xl mx-auto leading-relaxed">
+                        “Choose your appliance, describe the problem, and schedule a convenient service visit.”
+                    </p>
+                </div>
+
+                <!-- Booking Form Card -->
+                <div class="bg-slate-900/90 backdrop-blur-xl border border-slate-800 p-6 sm:p-10 rounded-3xl shadow-2xl space-y-6">
+                    <form onsubmit="handleServiceBooking(event)" class="space-y-4 text-xs font-semibold text-slate-200">
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                            <div>
+                                <label class="block mb-1 text-slate-300 font-bold">Appliance Type</label>
+                                <select required class="w-full p-3.5 rounded-xl bg-slate-950 border border-slate-800 text-white focus:border-blue-500 focus:outline-none">
+                                    <option value="">Select Appliance...</option>
+                                    <option value="Refrigerator">Refrigerator</option>
+                                    <option value="Washing Machine">Washing Machine</option>
+                                    <option value="Air Conditioner">Air Conditioner</option>
+                                    <option value="Microwave">Microwave</option>
+                                    <option value="Television">Television</option>
+                                    <option value="Dishwasher">Dishwasher</option>
+                                    <option value="Water Purifier">Water Purifier</option>
+                                    <option value="Coffee Machine">Coffee Machine</option>
+                                </select>
+                            </div>
+                            <div>
+                                <label class="block mb-1 text-slate-300 font-bold">Service Type</label>
+                                <select required class="w-full p-3.5 rounded-xl bg-slate-950 border border-slate-800 text-white focus:border-blue-500 focus:outline-none">
+                                    <option value="">Select Service Type...</option>
+                                    <option value="Diagnostic Inspection">Diagnostic Inspection</option>
+                                    <option value="Part Replacement">Part Replacement</option>
+                                    <option value="Preventative Tune-Up">Preventative Tune-Up</option>
+                                    <option value="Emergency Breakdown">Emergency Breakdown</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div>
+                            <label class="block mb-1 text-slate-300 font-bold">Problem Description</label>
+                            <textarea rows="3" required placeholder="Describe symptoms (e.g. not cooling, unusual noise, water leak)" class="w-full p-3.5 rounded-xl bg-slate-950 border border-slate-800 text-white focus:border-blue-500 focus:outline-none"></textarea>
+                        </div>
+
+                        <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                            <div>
+                                <label class="block mb-1 text-slate-300 font-bold">Preferred Date</label>
+                                <input type="date" required class="w-full p-3.5 rounded-xl bg-slate-950 border border-slate-800 text-white focus:border-blue-500 focus:outline-none">
+                            </div>
+                            <div>
+                                <label class="block mb-1 text-slate-300 font-bold">Preferred Time</label>
+                                <select required class="w-full p-3.5 rounded-xl bg-slate-950 border border-slate-800 text-white focus:border-blue-500 focus:outline-none">
+                                    <option value="Morning (9 AM - 12 PM)">Morning (9 AM - 12 PM)</option>
+                                    <option value="Afternoon (12 PM - 4 PM)">Afternoon (12 PM - 4 PM)</option>
+                                    <option value="Evening (4 PM - 8 PM)">Evening (4 PM - 8 PM)</option>
+                                </select>
+                            </div>
+                            <div>
+                                <label class="block mb-1 text-slate-300 font-bold">Upload Photo (Optional)</label>
+                                <input type="file" accept="image/*" class="w-full p-2.5 rounded-xl bg-slate-950 border border-slate-800 text-xs text-slate-400 file:mr-2 file:py-1.5 file:px-2.5 file:rounded-lg file:border-0 file:text-xs file:font-bold file:bg-blue-600 file:text-white hover:file:bg-blue-500">
+                            </div>
+                        </div>
+
+                        <!-- Form Buttons -->
+                        <div class="flex flex-wrap items-center justify-center gap-4 pt-4">
+                            <button type="submit" class="flex-grow sm:flex-grow-0 px-8 py-4 rounded-2xl font-extrabold text-xs text-white bg-blue-600 hover:bg-blue-500 shadow-xl shadow-blue-600/30 transition-all flex items-center justify-center gap-2">
+                                <i class="fa-solid fa-wrench"></i>
+                                <span>Book Repair Service</span>
+                            </button>
+                            <button type="button" onclick="openTrackModal()" class="flex-grow sm:flex-grow-0 px-8 py-4 rounded-2xl font-extrabold text-xs text-white bg-slate-800 hover:bg-slate-700 border border-slate-700 transition-all flex items-center justify-center gap-2">
+                                <i class="fa-solid fa-location-crosshairs text-emerald-400"></i>
+                                <span>Track Existing Repair</span>
+                            </button>
+                        </div>
+                    </form>
+
+                    <!-- Trust Message -->
+                    <div class="pt-4 border-t border-slate-800 text-center text-xs font-bold text-slate-400 flex flex-wrap items-center justify-center gap-3">
+                        <span class="text-emerald-400">✓ Verified Technicians</span>
+                        <span>•</span>
+                        <span class="text-blue-400">✓ Transparent Service</span>
+                        <span>•</span>
+                        <span class="text-amber-400">✓ Reliable Repairs</span>
+                    </div>
+
+                    <!-- Small Confirmation Alert Area -->
+                    <div id="serviceSuccessAlert" class="hidden p-4 rounded-2xl bg-emerald-950/90 border border-emerald-500/50 text-xs text-emerald-300 text-center font-bold space-y-1">
+                        <div class="text-sm">✓ Service Booking Submitted Successfully!</div>
+                        <div class="text-[11px] text-emerald-400 font-normal">Our dispatch center has received ticket #SV-9912 and assigned a certified technician.</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+            <!-- ================= FOOTER ================= -->
+    <footer class="w-full bg-white dark:bg-slate-950 border-t border-slate-200 dark:border-slate-800 text-slate-600 dark:text-slate-400 text-xs transition-colors duration-300">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8 lg:gap-12">
+                <div class="space-y-4">
+                    <div class="flex items-center">
+                        <a href="index.html" class="text-2xl font-black tracking-tight text-slate-900 dark:text-white">
+                            Fix<span class="text-blue-600 dark:text-blue-500">ora</span>
+                        </a>
+                        <span class="w-2.5 h-2.5 rounded-full bg-emerald-500 ml-1"></span>
+                    </div>
+                    <p class="text-slate-500 dark:text-slate-400 leading-relaxed text-xs">
+                        On-demand home appliance repair service with licensed technicians, upfront pricing, and real-time job status tracking.
+                    </p>
+                    <div class="flex items-center space-x-3 rtl:space-x-reverse pt-1">
+                        <a href="#" class="w-8 h-8 rounded-lg bg-slate-100 dark:bg-slate-800 hover:bg-blue-600 hover:text-white text-slate-500 dark:text-slate-400 flex items-center justify-center transition-colors"><i class="fa-brands fa-facebook-f"></i></a>
+                        <a href="#" class="w-8 h-8 rounded-lg bg-slate-100 dark:bg-slate-800 hover:bg-sky-500 hover:text-white text-slate-500 dark:text-slate-400 flex items-center justify-center transition-colors"><i class="fa-brands fa-x-twitter"></i></a>
+                        <a href="#" class="w-8 h-8 rounded-lg bg-slate-100 dark:bg-slate-800 hover:bg-pink-600 hover:text-white text-slate-500 dark:text-slate-400 flex items-center justify-center transition-colors"><i class="fa-brands fa-instagram"></i></a>
+                    </div>
+                </div>
+
+                <div>
+                    <h3 class="font-bold text-sm text-slate-900 dark:text-white mb-4 uppercase tracking-wider">Quick Navigation</h3>
+                    <ul class="space-y-2.5">
+                        <li><a href="index.html" class="hover:text-blue-600 transition-colors">Home 1 — Fast Repair</a></li>
+                        <li><a href="home2.html" class="hover:text-blue-600 transition-colors">Home 2 — Service Hub</a></li>
+                        <li><a href="index.html#categories" class="hover:text-blue-600 transition-colors">Appliance Categories</a></li>
+                        <li><a href="index.html#smart-experience" class="hover:text-blue-600 transition-colors">Smart Experience</a></li>
+                        <li><a href="index.html#service-promise" class="hover:text-blue-600 transition-colors">Service Promise</a></li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h3 class="font-bold text-sm text-slate-900 dark:text-white mb-4 uppercase tracking-wider">Dashboards & Portals</h3>
+                    <ul class="space-y-2.5">
+                        <li><a href="user-dashboard.html" class="hover:text-blue-600 transition-colors">User Dashboard</a></li>
+                        <li><a href="admin-dashboard.html" class="hover:text-blue-600 transition-colors">Admin Dashboard</a></li>
+                        <li><a href="login.html" class="hover:text-blue-600 transition-colors">Login Portal</a></li>
+                        <li><button onclick="if(typeof openTrackModal==='function'){openTrackModal()}else{window.location.href='track-repair.html'}" class="hover:text-blue-600 transition-colors text-left rtl:text-right">Live Repair Tracker</button></li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h3 class="font-bold text-sm text-slate-900 dark:text-white mb-4 uppercase tracking-wider">Support & Payment</h3>
+                    <ul class="space-y-3 text-xs">
+                        <li>📍 100 Repair Plaza, Tech City, USA</li>
+                        <li>📧 support@fixora-repairs.com</li>
+                        <li>⏰ 24/7 Emergency Dispatch</li>
+                    </ul>
+                    <div class="mt-4 flex space-x-2 rtl:space-x-reverse text-lg text-slate-400">
+                        <i class="fa-brands fa-cc-visa"></i>
+                        <i class="fa-brands fa-cc-mastercard"></i>
+                        <i class="fa-brands fa-cc-apple-pay"></i>
+                        <i class="fa-brands fa-cc-paypal"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="border-t border-slate-200 dark:border-slate-800 bg-slate-100/70 dark:bg-slate-900/60 py-4">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-3 text-[11px] text-slate-500 dark:text-slate-400">
+                <div>© 2026 <strong>Fixora</strong> Home Appliance Repair Service. All rights reserved.</div>
+                <div class="flex items-center space-x-4 rtl:space-x-reverse">
+                    <a href="#">Privacy Policy</a> • <a href="#">Terms of Service</a> • <a href="#">Sitemap</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ================= INTERACTIVE TRACKING MODAL ================= -->
+    <div id="trackModal" class="hidden fixed inset-0 z-50 overflow-y-auto bg-slate-950/80 modal-backdrop flex items-center justify-center p-4">
+        <div class="bg-white dark:bg-slate-900 text-slate-900 dark:text-white max-w-lg w-full rounded-3xl shadow-2xl border border-slate-200 dark:border-slate-800 p-6 sm:p-8 relative space-y-6">
+            <button onclick="closeTrackModal()" class="absolute top-5 right-5 rtl:left-5 rtl:right-auto text-slate-400 hover:text-slate-600 dark:hover:text-white p-1">
+                <i class="fa-solid fa-xmark text-lg"></i>
+            </button>
+
+            <div class="space-y-1">
+                <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[10px] font-bold bg-emerald-50 dark:bg-slate-800 text-emerald-600 dark:text-emerald-300">
+                    <i class="fa-solid fa-location-dot"></i> Live Repair Status
+                </div>
+                <h3 class="text-xl font-extrabold">Track Existing Repair Ticket</h3>
+                <p class="text-xs text-slate-500 dark:text-slate-400">Enter your 6-digit ticket ID (e.g. SV-9912).</p>
+            </div>
+
+            <div class="space-y-4 text-xs">
+                <div class="flex gap-2">
+                    <input id="modalTicketInput" type="text" value="SV-9912" class="flex-grow p-3 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 font-bold uppercase">
+                    <button onclick="searchTicket()" class="px-5 py-3 rounded-xl bg-blue-600 hover:bg-blue-500 text-white font-bold">Track</button>
+                </div>
+
+                <div id="modalTicketResult" class="p-4 bg-slate-50 dark:bg-slate-800/80 rounded-2xl border border-slate-200 dark:border-slate-700 space-y-3">
+                    <div class="flex items-center justify-between">
+                        <span class="font-extrabold text-blue-600 dark:text-blue-400">Ticket #SV-9912</span>
+                        <span class="px-2.5 py-0.5 rounded-full text-[10px] font-black bg-emerald-500 text-white">TECHNICIAN DISPATCHED</span>
+                    </div>
+                    <div class="text-[11px] space-y-1 text-slate-600 dark:text-slate-300">
+                        <div><strong>Technician:</strong> Carlos Bust (Refrigeration & Cooling Pro)</div>
+                        <div><strong>Status:</strong> En route in Mobile Unit #14.</div>
+                        <div><strong>ETA:</strong> Within 20 Minutes</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ================= JAVASCRIPT LOGIC ================= -->
+    <script>
+        function scrollToSection(id) {
+            const el = document.getElementById(id);
+            if (el) el.scrollIntoView({ behavior: 'smooth' });
+        }
+
+        function handleServiceBooking(e) {
+            e.preventDefault();
+            const alert = document.getElementById('serviceSuccessAlert');
+            if (alert) alert.classList.remove('hidden');
+        }
+
+        function openTrackModal() {
+            document.getElementById('trackModal').classList.remove('hidden');
+        }
+        function closeTrackModal() {
+            document.getElementById('trackModal').classList.add('hidden');
+        }
+        function searchTicket() {
+            const input = document.getElementById('modalTicketInput').value.trim().toUpperCase() || 'SV-9912';
+            const res = document.getElementById('modalTicketResult');
+            res.innerHTML = `
+                <div class="flex items-center justify-between">
+                    <span class="font-extrabold text-blue-600 dark:text-blue-400">Ticket #${input}</span>
+                    <span class="px-2.5 py-0.5 rounded-full text-[10px] font-black bg-emerald-500 text-white">EN ROUTE</span>
+                </div>
+                <div class="text-[11px] space-y-1 text-slate-600 dark:text-slate-300">
+                    <div><strong>Technician:</strong> Assigned Master Tech</div>
+                    <div><strong>Status:</strong> Active dispatch unit assigned.</div>
+                    <div><strong>ETA:</strong> Doorstep arrival expected soon.</div>
+                </div>
+            `;
+        }
+
+        // Theme Toggle (Dark / Light Mode)
+        
+        // Theme & RTL Handlers
+        function updateThemeUI() {
+            const isDark = document.documentElement.classList.contains('dark');
+            const icon = document.getElementById('themeIcon');
+            const txt = document.getElementById('themeText');
+            const drawerIcon = document.getElementById('drawerThemeIcon');
+            const drawerTxt = document.getElementById('drawerThemeText');
+            
+            if (icon) icon.className = isDark ? 'fa-solid fa-sun text-amber-400 text-sm' : 'fa-solid fa-moon text-indigo-500 text-sm';
+            if (txt) txt.textContent = isDark ? 'Light' : 'Dark';
+            if (drawerIcon) drawerIcon.className = isDark ? 'fa-solid fa-sun text-amber-400' : 'fa-solid fa-moon text-indigo-500';
+            if (drawerTxt) drawerTxt.textContent = isDark ? 'Light' : 'Dark';
+        }
+
+        function toggleTheme() {
+            const html = document.documentElement;
+            if (html.classList.contains('dark')) {
+                html.classList.remove('dark');
+                html.classList.add('light');
+                localStorage.setItem('theme', 'light');
+            } else {
+                html.classList.add('dark');
+                html.classList.remove('light');
+                localStorage.setItem('theme', 'dark');
+            }
+            updateThemeUI();
+        }
+
+        function initTheme() {
+            const theme = localStorage.getItem('theme');
+            if (theme === 'dark' || (!theme && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+                document.documentElement.classList.add('dark');
+                document.documentElement.classList.remove('light');
+            } else {
+                document.documentElement.classList.remove('dark');
+                document.documentElement.classList.add('light');
+            }
+            updateThemeUI();
+        }
+
+        function updateRTLUI() {
+            const dir = document.documentElement.getAttribute('dir');
+            const txt = document.getElementById('rtlText');
+            const drawerTxt = document.getElementById('drawerRTLText');
+            if (txt) txt.textContent = dir === 'rtl' ? 'LTR' : 'RTL';
+            if (drawerTxt) drawerTxt.textContent = dir === 'rtl' ? 'LTR' : 'RTL';
+        }
+
+        function toggleRTL() {
+            const html = document.documentElement;
+            const currentDir = html.getAttribute('dir');
+            const nextDir = currentDir === 'rtl' ? 'ltr' : 'rtl';
+            html.setAttribute('dir', nextDir);
+            localStorage.setItem('dir', nextDir);
+            updateRTLUI();
+        }
+
+        function initRTL() {
+            const dir = localStorage.getItem('dir');
+            if (dir) {
+                document.documentElement.setAttribute('dir', dir);
+            }
+            updateRTLUI();
+        }
+
+        // Initialize Theme & RTL UI state
+        initTheme();
+        initRTL();
+
+
+        // Mobile Menu Drawer Toggle (Slides from Right Side)
+        
+        // Drawer Submenu Accordion Toggle
+        function toggleDrawerSubmenu(id) {
+            const menu = document.getElementById(id);
+            const icon = document.getElementById(id + 'Icon');
+            if (!menu) return;
+            const isHidden = menu.classList.contains('hidden');
+            if (isHidden) {
+                menu.classList.remove('hidden');
+                if (icon) icon.className = 'fa-solid fa-chevron-up text-xs text-blue-500 transition-transform';
+            } else {
+                menu.classList.add('hidden');
+                if (icon) icon.className = 'fa-solid fa-chevron-down text-xs text-slate-400 transition-transform';
+            }
+        }
+
+                function toggleMobileMenu() {
+            const m = document.getElementById('mobileMenu');
+            const b = document.getElementById('mobileDrawerBackdrop');
+            const icon = document.getElementById('hamburgerIcon');
+            if (!m || !b) return;
+
+            const isHidden = m.classList.contains('hidden') || m.style.display === 'none';
+            if (isHidden) {
+                m.classList.remove('hidden');
+                m.style.display = 'flex';
+                b.classList.remove('hidden');
+                b.style.display = 'block';
+                document.body.classList.add('overflow-hidden');
+                if (icon) icon.className = 'fa-solid fa-xmark text-base';
+            } else {
+                m.classList.add('hidden');
+                m.style.display = 'none';
+                b.classList.add('hidden');
+                b.style.display = 'none';
+                document.body.classList.remove('overflow-hidden');
+                if (icon) icon.className = 'fa-solid fa-bars text-base';
+            }
+        }
+
+        function toggleMobileHomeSubmenu() {
+            const sub = document.getElementById('drawerHomeSubmenu');
+            const icon = document.getElementById('drawerHomeIcon');
+            if (!sub) return;
+            const isHidden = sub.classList.contains('hidden');
+            if (isHidden) {
+                sub.classList.remove('hidden');
+                if (icon) icon.style.transform = 'rotate(180deg)';
+            } else {
+                sub.classList.add('hidden');
+                if (icon) icon.style.transform = 'rotate(0deg)';
+            }
+        }
+
+        function toggleMobileDashboardSubmenu() {
+            const sub = document.getElementById('drawerDashboardSubmenu');
+            const icon = document.getElementById('drawerDashboardIcon');
+            if (!sub) return;
+            const isHidden = sub.classList.contains('hidden');
+            if (isHidden) {
+                sub.classList.remove('hidden');
+                if (icon) icon.style.transform = 'rotate(180deg)';
+            } else {
+                sub.classList.add('hidden');
+                if (icon) icon.style.transform = 'rotate(0deg)';
+            }
+        }
+    
+        // Dynamic Navbar Active Link & Scroll Elevation Handler
+        function activateNavbar() {
+            const currentPath = window.location.pathname.split('/').pop() || 'index.html';
+            
+            // Highlight Desktop & Mobile Nav Links
+            const navLinks = document.querySelectorAll('header nav a, #mobileMenu a');
+            navLinks.forEach(link => {
+                const href = link.getAttribute('href');
+                if (!href || href.startsWith('#')) return;
+                
+                const linkPath = href.split('/').pop();
+                const isCurrent = (linkPath === currentPath) || 
+                                  ((currentPath === '' || currentPath === '/') && linkPath === 'index.html');
+
+                if (isCurrent) {
+                    link.classList.add('text-blue-600', 'dark:text-blue-400', 'font-black', 'bg-blue-50/70', 'dark:bg-slate-800/70');
+                }
+            });
+
+            // Sticky Header Scroll Elevation
+            const header = document.querySelector('header');
+            if (header) {
+                const handleScroll = () => {
+                    if (window.scrollY > 20) {
+                        header.classList.add('shadow-md', 'bg-white/95', 'dark:bg-slate-900/95');
+                    } else {
+                        header.classList.remove('shadow-md', 'bg-white/95', 'dark:bg-slate-900/95');
+                    }
+                };
+                window.addEventListener('scroll', handleScroll, { passive: true });
+                handleScroll();
+            }
+        }
+
+        if (document.readyState === 'loading') {
+            document.addEventListener('DOMContentLoaded', activateNavbar);
+        } else {
+            activateNavbar();
+        }
+
+    </script>
+</body>
+</html>

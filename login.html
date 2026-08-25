@@ -1,0 +1,394 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr" class="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fixora — Sign In to Your Account</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                screens: {
+                    'xs': '320px',
+                    'sm': '480px',
+                    'md': '768px',
+                    'lg': '1024px',
+                    'xl': '1280px',
+                    '2xl': '1536px',
+                },
+                extend: {
+                    colors: {
+                        brand: {
+                            50: '#eff6ff',
+                            100: '#dbeafe',
+                            500: '#3b82f6',
+                            600: '#2563eb',
+                            700: '#1d4ed8',
+                            800: '#1e40af',
+                            900: '#1e3a8a',
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <!-- FontAwesome CDN -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <style>
+        *, ::before, ::after {
+            box-sizing: border-box;
+        }
+        html, body {
+            max-width: 100vw;
+            overflow-x: hidden !important;
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+        img, svg, video, iframe, canvas {
+            max-width: 100%;
+            height: auto;
+        }
+        p, h1, h2, h3, h4, h5, h6, span, a, li, td, th, label, input, select, textarea, button {
+            overflow-wrap: break-word;
+            word-break: break-word;
+        }
+        @media (max-width: 480px) {
+            .container, .max-w-7xl, .max-w-6xl, .max-w-5xl, .max-w-4xl, .max-w-3xl, .max-w-2xl, .max-w-xl {
+                padding-left: 1rem !important;
+                padding-right: 1rem !important;
+            }
+            h1 { font-size: 1.75rem !important; line-height: 2.25rem !important; }
+            h2 { font-size: 1.35rem !important; line-height: 1.85rem !important; }
+        }
+        @media (max-width: 320px) {
+            .container, .max-w-7xl, .max-w-6xl {
+                padding-left: 0.75rem !important;
+                padding-right: 0.75rem !important;
+            }
+            h1 { font-size: 1.5rem !important; line-height: 2rem !important; }
+            h2 { font-size: 1.2rem !important; line-height: 1.6rem !important; }
+    
+        /* RTL Icon & Layout Styles */
+        html[dir="rtl"] .fa-arrow-right,
+        html[dir="rtl"] .fa-arrow-left,
+        html[dir="rtl"] .fa-chevron-right,
+        html[dir="rtl"] .fa-chevron-left,
+        html[dir="rtl"] .fa-angle-right,
+        html[dir="rtl"] .fa-angle-left,
+        html[dir="rtl"] .fa-circle-chevron-right,
+        html[dir="rtl"] .fa-long-arrow-right,
+        html[dir="rtl"] .fa-arrow-right-long,
+        html[dir="rtl"] .fa-right-from-bracket,
+        html[dir="rtl"] .fa-right-to-bracket,
+        html[dir="rtl"] .fa-paper-plane,
+        html[dir="rtl"] .fa-location-arrow,
+        html[dir="rtl"] .fa-quote-left,
+        html[dir="rtl"] .fa-truck-fast,
+        html[dir="rtl"] .fa-truck-medical,
+        html[dir="rtl"] .fa-circle-play,
+        html[dir="rtl"] .fa-phone-flip,
+        html[dir="rtl"] .rtl-flip {
+            transform: scaleX(-1);
+            display: inline-block;
+        }
+
+        html[dir="rtl"] .mr-1 { margin-right: 0 !important; margin-left: 0.25rem !important; }
+        html[dir="rtl"] .mr-1\.5 { margin-right: 0 !important; margin-left: 0.375rem !important; }
+        html[dir="rtl"] .mr-2 { margin-right: 0 !important; margin-left: 0.5rem !important; }
+        html[dir="rtl"] .mr-2\.5 { margin-right: 0 !important; margin-left: 0.625rem !important; }
+        html[dir="rtl"] .mr-3 { margin-right: 0 !important; margin-left: 0.75rem !important; }
+        html[dir="rtl"] .mr-4 { margin-right: 0 !important; margin-left: 1rem !important; }
+
+        html[dir="rtl"] .ml-1 { margin-left: 0 !important; margin-right: 0.25rem !important; }
+        html[dir="rtl"] .ml-1\.5 { margin-left: 0 !important; margin-right: 0.375rem !important; }
+        html[dir="rtl"] .ml-2 { margin-left: 0 !important; margin-right: 0.5rem !important; }
+        html[dir="rtl"] .ml-2\.5 { margin-left: 0 !important; margin-right: 0.625rem !important; }
+        html[dir="rtl"] .ml-3 { margin-left: 0 !important; margin-right: 0.75rem !important; }
+        html[dir="rtl"] .ml-4 { margin-left: 0 !important; margin-right: 1rem !important; }
+
+    </style>
+    <!-- Immediate Theme & RTL Initialization (Prevents Flash of Unstyled Content) -->
+    <script>
+        (function() {
+            var theme = localStorage.getItem('theme');
+            if (theme === 'dark' || (!theme && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+                document.documentElement.classList.add('dark');
+                document.documentElement.classList.remove('light');
+            } else {
+                document.documentElement.classList.remove('dark');
+                document.documentElement.classList.add('light');
+            }
+            var dir = localStorage.getItem('dir');
+            if (dir === 'rtl') {
+                document.documentElement.setAttribute('dir', 'rtl');
+            } else {
+                document.documentElement.setAttribute('dir', 'ltr');
+            }
+        })();
+    </script>
+
+</head>
+<body class="bg-slate-100 dark:bg-slate-950 text-slate-800 dark:text-slate-100 font-sans min-h-screen w-full max-w-full overflow-y-auto flex items-center justify-center p-4 py-12 select-none transition-colors duration-300 relative">
+
+    <!-- ================= TOP-RIGHT FLOATING CONTROLS ================= -->
+    <div class="fixed top-5 right-5 rtl:right-auto rtl:left-5 z-50 flex items-center gap-2">
+        
+        <!-- Dark Mode Toggle -->
+        <button id="themeToggleBtn" onclick="toggleTheme()" type="button" class="p-2.5 bg-white/90 dark:bg-slate-900/90 text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-lg flex items-center gap-2 text-xs font-bold transition-all" title="Toggle Theme">
+            <i id="themeIcon" class="fa-solid fa-moon text-indigo-500 text-sm"></i>
+            <span id="themeText" class="hidden sm:inline">Dark</span>
+        </button>
+
+        <!-- RTL Toggle -->
+        <button id="rtlToggleBtn" onclick="toggleRTL()" type="button" class="p-2.5 bg-white/90 dark:bg-slate-900/90 text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-lg flex items-center gap-2 text-xs font-bold transition-all" title="Toggle RTL Direction">
+            <i class="fa-solid fa-right-left text-blue-600 text-xs"></i>
+            <span id="rtlText" class="hidden sm:inline">RTL</span>
+        </button>
+
+    </div>
+
+
+    <!-- ================= CENTERED MINIMAL LOGIN CARD ================= -->
+    <div class="w-full max-w-lg my-auto z-10">
+        
+        <!-- Login Form Card -->
+        <div class="p-5 sm:p-10 rounded-3xl bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 shadow-2xl space-y-6">
+            
+            <!-- Brand Logo Inside Card (Centered) -->
+            <div class="text-center">
+                <a href="index.html" class="inline-flex items-center gap-1.5 focus:outline-none">
+                    <span class="text-3xl font-black tracking-tight text-slate-900 dark:text-white">Fix<span class="text-blue-600 dark:text-blue-500">ora</span></span>
+                    <span class="w-2.5 h-2.5 rounded-full bg-emerald-500"></span>
+                </a>
+            </div>
+
+            <div class="text-left rtl:text-right space-y-1">
+                <h1 class="text-2xl font-black tracking-tight text-slate-900 dark:text-white">Welcome Back</h1>
+                <p class="text-xs text-slate-500 dark:text-slate-400 font-medium">Sign in to manage your repair services.</p>
+            </div>
+
+            <form onsubmit="handleLoginSubmit(event)" class="space-y-5">
+                
+                <!-- Email Input -->
+                <div class="space-y-1.5 text-left rtl:text-right">
+                    <label class="block text-xs font-bold text-slate-700 dark:text-slate-300">Email Address</label>
+                    <div class="relative">
+                        <div class="absolute inset-y-0 left-0 rtl:right-0 rtl:left-auto pl-3.5 rtl:pr-3.5 flex items-center pointer-events-none text-slate-400 text-xs">
+                            <i class="fa-solid fa-envelope"></i>
+                        </div>
+                        <input type="email" required placeholder="name@example.com" class="w-full pl-10 rtl:pr-10 rtl:pl-4 pr-4 py-3 rounded-2xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-slate-900 dark:text-white text-xs font-semibold focus:ring-2 focus:ring-blue-500 focus:bg-white dark:focus:bg-slate-900 focus:outline-none transition-all">
+                    </div>
+                </div>
+
+                <!-- Password Input -->
+                <div class="space-y-1.5 text-left rtl:text-right">
+                    <label class="block text-xs font-bold text-slate-700 dark:text-slate-300">Password</label>
+                    <div class="relative">
+                        <div class="absolute inset-y-0 left-0 rtl:right-0 rtl:left-auto pl-3.5 rtl:pr-3.5 flex items-center pointer-events-none text-slate-400 text-xs">
+                            <i class="fa-solid fa-lock"></i>
+                        </div>
+                        <input id="passwordInput" type="password" required placeholder="••••••••" class="w-full pl-10 rtl:pr-10 rtl:pl-10 pr-10 py-3 rounded-2xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-slate-900 dark:text-white text-xs font-semibold focus:ring-2 focus:ring-blue-500 focus:bg-white dark:focus:bg-slate-900 focus:outline-none transition-all">
+                        <button type="button" onclick="togglePasswordVisibility()" class="absolute inset-y-0 right-0 rtl:left-0 rtl:right-auto pr-3.5 rtl:pl-3.5 flex items-center text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 text-xs focus:outline-none">
+                            <i id="passwordEyeIcon" class="fa-solid fa-eye"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Remember Me & Forgot Password -->
+                <div class="flex items-center justify-between text-xs font-semibold pt-1">
+                    <label class="flex items-center gap-2 cursor-pointer text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-200">
+                        <input type="checkbox" class="w-4 h-4 rounded border-slate-300 dark:border-slate-700 text-blue-600 focus:ring-blue-500 bg-slate-50 dark:bg-slate-800">
+                        <span>Remember me</span>
+                    </label>
+                    <a href="#" onclick="alert('Password reset link sent to your email.')" class="text-blue-600 dark:text-blue-400 hover:underline">Forgot Password?</a>
+                </div>
+
+                <!-- Login Button -->
+                <button type="submit" class="w-full py-3 rounded-2xl bg-gradient-to-r from-blue-600 to-emerald-600 hover:from-blue-500 hover:to-emerald-500 text-white font-extrabold text-sm shadow-xl shadow-blue-600/30 transition-all transform hover:-translate-y-0.5">
+                    Login
+                </button>
+
+                <!-- Social Login Divider & 3 Icons -->
+                <div class="relative my-2 text-center">
+                    <div class="absolute inset-0 flex items-center"><div class="w-full border-t border-slate-200 dark:border-slate-800"></div></div>
+                    <span class="relative px-2 bg-white dark:bg-slate-900 text-[10px] font-bold text-slate-400">Or continue with</span>
+                </div>
+
+                <div class="grid grid-cols-3 gap-2.5">
+                    <button type="button" onclick="alert('Logging in with Google...')" class="py-2 rounded-xl border border-slate-200 dark:border-slate-800 hover:bg-slate-50 dark:hover:bg-slate-800 text-slate-700 dark:text-slate-200 text-xs font-bold flex items-center justify-center transition-all" title="Sign in with Google">
+                        <i class="fa-brands fa-google text-blue-500 text-sm"></i>
+                    </button>
+                    <button type="button" onclick="alert('Logging in with Apple...')" class="py-2 rounded-xl border border-slate-200 dark:border-slate-800 hover:bg-slate-50 dark:hover:bg-slate-800 text-slate-900 dark:text-white text-xs font-bold flex items-center justify-center transition-all" title="Sign in with Apple">
+                        <i class="fa-brands fa-apple text-slate-900 dark:text-white text-sm"></i>
+                    </button>
+                    <button type="button" onclick="alert('Logging in with Microsoft...')" class="py-2 rounded-xl border border-slate-200 dark:border-slate-800 hover:bg-slate-50 dark:hover:bg-slate-800 text-slate-700 dark:text-slate-200 text-xs font-bold flex items-center justify-center transition-all" title="Sign in with Microsoft">
+                        <i class="fa-brands fa-microsoft text-blue-500 text-sm"></i>
+                    </button>
+                </div>
+
+            </form>
+
+            <!-- Account Quick Links -->
+            <div class="pt-4 border-t border-slate-100 dark:border-slate-800 text-center text-xs text-slate-500 dark:text-slate-400 font-semibold space-y-3">
+                <div>
+                    Don't have an account? 
+                    <a href="register.html" class="text-blue-600 dark:text-blue-400 font-extrabold hover:underline">Create Account</a>
+                </div>
+
+                <div class="flex justify-center gap-4 text-[11px] pt-2">
+                    <a href="user-dashboard.html" class="text-emerald-600 dark:text-emerald-400 font-bold hover:underline"><i class="fa-solid fa-user mr-1"></i> User Demo</a>
+                    <span>&bull;</span>
+                    <a href="admin-dashboard.html" class="text-purple-600 dark:text-purple-400 font-bold hover:underline"><i class="fa-solid fa-user-shield mr-1"></i> Admin Demo</a>
+                </div>
+            </div>
+
+        </div>
+
+    </div>
+
+
+        <!-- ================= JAVASCRIPT LOGIC ================= -->
+    <script>
+        // Password Show/Hide Toggle
+        function togglePasswordVisibility() {
+            const input = document.getElementById('passwordInput');
+            const icon = document.getElementById('passwordEyeIcon');
+            if (input.type === 'password') {
+                input.type = 'text';
+                icon.className = 'fa-solid fa-eye-slash';
+            } else {
+                input.type = 'password';
+                icon.className = 'fa-solid fa-eye';
+            }
+        }
+
+        // Form Submit Handler
+        function handleLoginSubmit(e) {
+            e.preventDefault();
+            window.location.href = 'user-dashboard.html';
+        }
+
+        // Theme Toggle (Dark / Light Mode)
+        
+        // Theme & RTL Handlers
+        function updateThemeUI() {
+            const isDark = document.documentElement.classList.contains('dark');
+            const icon = document.getElementById('themeIcon');
+            const txt = document.getElementById('themeText');
+            const drawerIcon = document.getElementById('drawerThemeIcon');
+            const drawerTxt = document.getElementById('drawerThemeText');
+            
+            if (icon) icon.className = isDark ? 'fa-solid fa-sun text-amber-400 text-sm' : 'fa-solid fa-moon text-indigo-500 text-sm';
+            if (txt) txt.textContent = isDark ? 'Light' : 'Dark';
+            if (drawerIcon) drawerIcon.className = isDark ? 'fa-solid fa-sun text-amber-400' : 'fa-solid fa-moon text-indigo-500';
+            if (drawerTxt) drawerTxt.textContent = isDark ? 'Light' : 'Dark';
+        }
+
+        function toggleTheme() {
+            const html = document.documentElement;
+            if (html.classList.contains('dark')) {
+                html.classList.remove('dark');
+                html.classList.add('light');
+                localStorage.setItem('theme', 'light');
+            } else {
+                html.classList.add('dark');
+                html.classList.remove('light');
+                localStorage.setItem('theme', 'dark');
+            }
+            updateThemeUI();
+        }
+
+        function initTheme() {
+            const theme = localStorage.getItem('theme');
+            if (theme === 'dark' || (!theme && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+                document.documentElement.classList.add('dark');
+                document.documentElement.classList.remove('light');
+            } else {
+                document.documentElement.classList.remove('dark');
+                document.documentElement.classList.add('light');
+            }
+            updateThemeUI();
+        }
+
+        function updateRTLUI() {
+            const dir = document.documentElement.getAttribute('dir');
+            const txt = document.getElementById('rtlText');
+            const drawerTxt = document.getElementById('drawerRTLText');
+            if (txt) txt.textContent = dir === 'rtl' ? 'LTR' : 'RTL';
+            if (drawerTxt) drawerTxt.textContent = dir === 'rtl' ? 'LTR' : 'RTL';
+        }
+
+        function toggleRTL() {
+            const html = document.documentElement;
+            const currentDir = html.getAttribute('dir');
+            const nextDir = currentDir === 'rtl' ? 'ltr' : 'rtl';
+            html.setAttribute('dir', nextDir);
+            localStorage.setItem('dir', nextDir);
+            updateRTLUI();
+        }
+
+        function initRTL() {
+            const dir = localStorage.getItem('dir');
+            if (dir) {
+                document.documentElement.setAttribute('dir', dir);
+            }
+            updateRTLUI();
+        }
+
+        // Initialize Theme & RTL UI state
+        initTheme();
+        initRTL();
+
+    
+        // Dynamic Navbar Active Link & Scroll Elevation Handler
+        function activateNavbar() {
+            const currentPath = window.location.pathname.split('/').pop() || 'index.html';
+            
+            // Highlight Desktop & Mobile Nav Links
+            const navLinks = document.querySelectorAll('header nav a, #mobileMenu a');
+            navLinks.forEach(link => {
+                const href = link.getAttribute('href');
+                if (!href || href.startsWith('#')) return;
+                
+                const linkPath = href.split('/').pop();
+                const isCurrent = (linkPath === currentPath) || 
+                                  ((currentPath === '' || currentPath === '/') && linkPath === 'index.html');
+
+                if (isCurrent) {
+                    link.classList.add('text-blue-600', 'dark:text-blue-400', 'font-black', 'bg-blue-50/70', 'dark:bg-slate-800/70');
+                }
+            });
+
+            // Sticky Header Scroll Elevation
+            const header = document.querySelector('header');
+            if (header) {
+                const handleScroll = () => {
+                    if (window.scrollY > 20) {
+                        header.classList.add('shadow-md', 'bg-white/95', 'dark:bg-slate-900/95');
+                    } else {
+                        header.classList.remove('shadow-md', 'bg-white/95', 'dark:bg-slate-900/95');
+                    }
+                };
+                window.addEventListener('scroll', handleScroll, { passive: true });
+                handleScroll();
+            }
+        }
+
+        if (document.readyState === 'loading') {
+            document.addEventListener('DOMContentLoaded', activateNavbar);
+        } else {
+            activateNavbar();
+        }
+
+    </script>
+</body>
+</html>
