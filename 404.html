@@ -1,0 +1,440 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr" class="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fixora — 404 Page Not Found</title>
+    <!-- Favicon -->
+    <link rel="icon" type="image/svg+xml" href="favicon.svg">
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                screens: {
+                    'xs': '320px',
+                    'sm': '480px',
+                    'md': '768px',
+                    'lg': '1024px',
+                    'xl': '1280px',
+                    '2xl': '1536px',
+                },
+                extend: {
+                    colors: {
+                        brand: {
+                            50: '#eff6ff',
+                            100: '#dbeafe',
+                            500: '#3b82f6',
+                            600: '#2563eb',
+                            700: '#1d4ed8',
+                            800: '#1e40af',
+                            900: '#1e3a8a',
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <!-- FontAwesome CDN -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+    
+    <style>
+        *, ::before, ::after {
+            box-sizing: border-box;
+        }
+        html, body {
+            max-width: 100vw;
+            overflow-x: hidden !important;
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+        img, svg, video, iframe, canvas {
+            max-width: 100%;
+            height: auto;
+        }
+        p, h1, h2, h3, h4, h5, h6, span, a, li, td, th, label, input, select, textarea, button {
+            overflow-wrap: break-word;
+            word-break: break-word;
+        }
+        @media (max-width: 480px) {
+            .container, .max-w-7xl, .max-w-6xl, .max-w-5xl, .max-w-4xl, .max-w-3xl, .max-w-2xl, .max-w-xl {
+                padding-left: 1rem !important;
+                padding-right: 1rem !important;
+            }
+            h1 { font-size: 1.75rem !important; line-height: 2.25rem !important; }
+            h2 { font-size: 1.35rem !important; line-height: 1.85rem !important; }
+        }
+        @media (max-width: 320px) {
+            .container, .max-w-7xl, .max-w-6xl {
+                padding-left: 0.75rem !important;
+                padding-right: 0.75rem !important;
+            }
+            h1 { font-size: 1.5rem !important; line-height: 2rem !important; }
+            h2 { font-size: 1.2rem !important; line-height: 1.6rem !important; }
+        }
+
+        /* RTL Icon & Layout Styles */
+        html[dir="rtl"] .fa-arrow-right,
+        html[dir="rtl"] .fa-arrow-left,
+        html[dir="rtl"] .fa-chevron-right,
+        html[dir="rtl"] .fa-chevron-left,
+        html[dir="rtl"] .fa-angle-right,
+        html[dir="rtl"] .fa-angle-left,
+        html[dir="rtl"] .fa-circle-chevron-right,
+        html[dir="rtl"] .fa-long-arrow-right,
+        html[dir="rtl"] .fa-arrow-right-long,
+        html[dir="rtl"] .fa-right-from-bracket,
+        html[dir="rtl"] .fa-right-to-bracket,
+        html[dir="rtl"] .fa-paper-plane,
+        html[dir="rtl"] .fa-location-arrow,
+        html[dir="rtl"] .fa-quote-left,
+        html[dir="rtl"] .fa-truck-fast,
+        html[dir="rtl"] .fa-truck-medical,
+        html[dir="rtl"] .fa-circle-play,
+        html[dir="rtl"] .fa-phone-flip,
+        html[dir="rtl"] .rtl-flip {
+            transform: scaleX(-1);
+            display: inline-block;
+        }
+
+        html[dir="rtl"] .mr-1 { margin-right: 0 !important; margin-left: 0.25rem !important; }
+        html[dir="rtl"] .mr-1\.5 { margin-right: 0 !important; margin-left: 0.375rem !important; }
+        html[dir="rtl"] .mr-2 { margin-right: 0 !important; margin-left: 0.5rem !important; }
+        html[dir="rtl"] .mr-2\.5 { margin-right: 0 !important; margin-left: 0.625rem !important; }
+        html[dir="rtl"] .mr-3 { margin-right: 0 !important; margin-left: 0.75rem !important; }
+        html[dir="rtl"] .mr-4 { margin-right: 0 !important; margin-left: 1rem !important; }
+
+        html[dir="rtl"] .ml-1 { margin-left: 0 !important; margin-right: 0.25rem !important; }
+        html[dir="rtl"] .ml-1\.5 { margin-left: 0 !important; margin-right: 0.375rem !important; }
+        html[dir="rtl"] .ml-2 { margin-left: 0 !important; margin-right: 0.5rem !important; }
+        html[dir="rtl"] .ml-2\.5 { margin-left: 0 !important; margin-right: 0.625rem !important; }
+        html[dir="rtl"] .ml-3 { margin-left: 0 !important; margin-right: 0.75rem !important; }
+        html[dir="rtl"] .ml-4 { margin-left: 0 !important; margin-right: 1rem !important; }
+
+        /* Animated Pulse Background Glow */
+        @keyframes pulseGlow {
+            0%, 100% { opacity: 0.4; transform: scale(1); }
+            50% { opacity: 0.8; transform: scale(1.08); }
+        }
+        .glow-effect {
+            animation: pulseGlow 6s ease-in-out infinite;
+        }
+    </style>
+    <!-- Immediate Theme & RTL Initialization -->
+    <script>
+        (function() {
+            var theme = localStorage.getItem('theme');
+            if (theme === 'dark' || (!theme && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+                document.documentElement.classList.add('dark');
+                document.documentElement.classList.remove('light');
+            } else {
+                document.documentElement.classList.remove('dark');
+                document.documentElement.classList.add('light');
+            }
+            var dir = localStorage.getItem('dir');
+            if (dir === 'rtl') {
+                document.documentElement.setAttribute('dir', 'rtl');
+            } else {
+                document.documentElement.setAttribute('dir', 'ltr');
+            }
+        })();
+    </script>
+</head>
+<body class="bg-slate-50 dark:bg-slate-950 text-slate-800 dark:text-slate-100 font-sans min-h-screen w-full flex flex-col justify-between p-4 py-8 sm:py-12 select-none transition-colors duration-300 relative overflow-x-hidden">
+
+    <!-- Ambient Glow Background Decoration -->
+    <div class="absolute top-1/4 left-1/2 -translate-x-1/2 -translate-y-1/2 w-96 sm:w-[500px] h-96 sm:h-[500px] bg-blue-500/10 dark:bg-blue-600/15 rounded-full blur-3xl pointer-events-none glow-effect"></div>
+    <div class="absolute bottom-10 right-10 w-72 h-72 bg-emerald-500/10 dark:bg-emerald-600/15 rounded-full blur-3xl pointer-events-none glow-effect" style="animation-delay: 3s;"></div>
+
+    <!-- ================= TOP-RIGHT FLOATING CONTROLS (NO NAVBAR) ================= -->
+    <div class="fixed top-5 right-5 rtl:right-auto rtl:left-5 z-50 flex items-center gap-2">
+        <!-- Theme Toggle -->
+        <button id="themeToggleBtn" onclick="toggleTheme()" type="button" class="p-2.5 bg-white/90 dark:bg-slate-900/90 text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-lg flex items-center gap-2 text-xs font-bold transition-all" title="Toggle Theme">
+            <i id="themeIcon" class="fa-solid fa-moon text-indigo-500 text-sm"></i>
+            <span id="themeText" class="hidden sm:inline">Dark</span>
+        </button>
+
+        <!-- RTL Toggle -->
+        <button id="rtlToggleBtn" onclick="toggleRTL()" type="button" class="p-2.5 bg-white/90 dark:bg-slate-900/90 text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-lg flex items-center gap-2 text-xs font-bold transition-all" title="Toggle RTL Direction">
+            <i class="fa-solid fa-right-left text-blue-600 text-xs"></i>
+            <span id="rtlText" class="hidden sm:inline">RTL</span>
+        </button>
+    </div>
+
+    <!-- ================= CENTERED 404 CONTENT (NO NAVBAR / NO FOOTER) ================= -->
+    <div class="w-full max-w-2xl mx-auto my-auto z-10 text-center py-6">
+        
+        <!-- Logo Branding Header -->
+        <div class="mb-6 inline-block">
+            <a href="index.html" class="inline-flex items-center gap-2 focus:outline-none group">
+                <span class="text-3xl sm:text-4xl font-black tracking-tight text-slate-900 dark:text-white">Fix<span class="text-blue-600 dark:text-blue-500">ora</span></span>
+                <span class="w-3 h-3 rounded-full bg-emerald-500 group-hover:scale-125 transition-transform"></span>
+            </a>
+        </div>
+
+        <!-- Main Card Container -->
+        <div class="p-6 sm:p-10 rounded-3xl bg-white/90 dark:bg-slate-900/90 backdrop-blur-xl border border-slate-200/80 dark:border-slate-800 shadow-2xl space-y-6">
+            
+            <!-- Visual 404 Illustration / Badge -->
+            <div class="relative flex justify-center items-center">
+                <div class="text-7xl sm:text-9xl font-black tracking-tighter text-transparent bg-clip-text bg-gradient-to-r from-blue-600 via-indigo-600 to-emerald-500 select-none opacity-90">
+                    404
+                </div>
+                <div class="absolute inset-0 flex items-center justify-center">
+                    <div class="w-16 h-16 sm:w-20 sm:h-20 bg-blue-50 dark:bg-slate-800/90 rounded-2xl border border-blue-200 dark:border-slate-700 flex items-center justify-center shadow-lg transform rotate-12 hover:rotate-0 transition-transform duration-300">
+                        <i class="fa-solid fa-screwdriver-wrench text-3xl sm:text-4xl text-blue-600 dark:text-blue-400"></i>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Error Heading & Subtext -->
+            <div class="space-y-2 max-w-lg mx-auto">
+                <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold bg-amber-100 dark:bg-amber-950/60 text-amber-700 dark:text-amber-400 border border-amber-200 dark:border-amber-800/60">
+                    <i class="fa-solid fa-triangle-exclamation text-amber-500"></i> Page Not Found
+                </span>
+                <h1 class="text-2xl sm:text-4xl font-extrabold tracking-tight text-slate-900 dark:text-white">
+                    Oops! Looks Like Something Broke.
+                </h1>
+                <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-400 leading-relaxed font-medium">
+                    The page you are looking for might have been moved, renamed, or doesn't exist. Don't worry, our repair team is on it!
+                </p>
+            </div>
+
+            <!-- Search Box to Find Pages -->
+            <div class="max-w-md mx-auto relative pt-2">
+                <form onsubmit="handleSearch(event)" class="relative">
+                    <input id="searchInput" type="text" placeholder="Search services (e.g. AC Repair, Washing Machine)..." class="w-full pl-10 pr-24 py-3 rounded-2xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-slate-900 dark:text-white text-xs font-semibold focus:ring-2 focus:ring-blue-500 focus:bg-white dark:focus:bg-slate-900 focus:outline-none transition-all">
+                    <div class="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-slate-400 text-xs">
+                        <i class="fa-solid fa-magnifying-glass"></i>
+                    </div>
+                    <button type="submit" class="absolute inset-y-1.5 right-1.5 px-4 rounded-xl bg-blue-600 hover:bg-blue-500 text-white font-bold text-xs transition-all flex items-center gap-1.5">
+                        <span>Search</span>
+                    </button>
+                </form>
+            </div>
+
+            <!-- CTA Action Buttons -->
+            <div class="flex flex-col sm:flex-row items-center justify-center gap-3 pt-2">
+                <a href="index.html" class="w-full sm:w-auto px-6 py-3 rounded-2xl bg-gradient-to-r from-blue-600 to-emerald-600 hover:from-blue-500 hover:to-emerald-500 text-white font-extrabold text-xs sm:text-sm shadow-xl shadow-blue-600/25 transition-all transform hover:-translate-y-0.5 flex items-center justify-center gap-2">
+                    <i class="fa-solid fa-house"></i>
+                    <span>Back to Homepage</span>
+                </a>
+                <a href="track-repair.html" class="w-full sm:w-auto px-6 py-3 rounded-2xl border border-slate-300 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-800 dark:text-slate-200 font-bold text-xs sm:text-sm transition-all flex items-center justify-center gap-2">
+                    <i class="fa-solid fa-truck-fast text-emerald-600 dark:text-emerald-400"></i>
+                    <span>Track Your Repair</span>
+                </a>
+                <button type="button" onclick="history.back()" class="w-full sm:w-auto px-5 py-3 rounded-2xl border border-slate-200 dark:border-slate-800 hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-600 dark:text-slate-400 font-semibold text-xs sm:text-sm transition-all flex items-center justify-center gap-2">
+                    <i class="fa-solid fa-arrow-left"></i>
+                    <span>Go Back</span>
+                </button>
+            </div>
+
+            <!-- Popular Quick Links -->
+            <div class="pt-4 border-t border-slate-100 dark:border-slate-800 text-center space-y-3">
+                <p class="text-xs text-slate-400 font-bold uppercase tracking-wider">Quick Navigation Links</p>
+                <div class="flex flex-wrap items-center justify-center gap-2 text-xs font-semibold">
+                    <a href="services.html" class="px-3 py-1.5 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 hover:bg-blue-50 hover:text-blue-600 dark:hover:bg-slate-700 transition-colors">
+                        <i class="fa-solid fa-gears text-blue-500 mr-1"></i> Our Services
+                    </a>
+                    <a href="how-it-works.html" class="px-3 py-1.5 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 hover:bg-blue-50 hover:text-blue-600 dark:hover:bg-slate-700 transition-colors">
+                        <i class="fa-solid fa-circle-info text-indigo-500 mr-1"></i> How It Works
+                    </a>
+                    <a href="pricing-guide.html" class="px-3 py-1.5 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 hover:bg-blue-50 hover:text-blue-600 dark:hover:bg-slate-700 transition-colors">
+                        <i class="fa-solid fa-tag text-emerald-500 mr-1"></i> Pricing Guide
+                    </a>
+                    <a href="login.html" class="px-3 py-1.5 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 hover:bg-blue-50 hover:text-blue-600 dark:hover:bg-slate-700 transition-colors">
+                        <i class="fa-solid fa-user text-purple-500 mr-1"></i> Sign In
+                    </a>
+                </div>
+            </div>
+
+        </div>
+
+        <!-- Copyright / Clean Minimal Sub-note (No Footer) -->
+        <p class="mt-6 text-[11px] text-slate-400 dark:text-slate-500 font-medium">
+            &copy; <span id="year"></span> Fixora Inc. All rights reserved.
+        </p>
+    </div>
+
+    <!-- Script Section -->
+    <script>
+        document.getElementById('year').textContent = new Date().getFullYear();
+
+        // Theme Toggle
+        function updateThemeUI() {
+            const isDark = document.documentElement.classList.contains('dark');
+            const icon = document.getElementById('themeIcon');
+            const txt = document.getElementById('themeText');
+            
+            if (icon) icon.className = isDark ? 'fa-solid fa-sun text-amber-400 text-sm' : 'fa-solid fa-moon text-indigo-500 text-sm';
+            if (txt) txt.textContent = isDark ? 'Light' : 'Dark';
+        }
+
+        function toggleTheme() {
+            const html = document.documentElement;
+            if (html.classList.contains('dark')) {
+                html.classList.remove('dark');
+                html.classList.add('light');
+                localStorage.setItem('theme', 'light');
+            } else {
+                html.classList.add('dark');
+                html.classList.remove('light');
+                localStorage.setItem('theme', 'dark');
+            }
+            updateThemeUI();
+        }
+
+        function initTheme() {
+            const theme = localStorage.getItem('theme');
+            if (theme === 'dark' || (!theme && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+                document.documentElement.classList.add('dark');
+                document.documentElement.classList.remove('light');
+            } else {
+                document.documentElement.classList.remove('dark');
+                document.documentElement.classList.add('light');
+            }
+            updateThemeUI();
+        }
+
+        // RTL Toggle
+        function updateRTLUI() {
+            const dir = document.documentElement.getAttribute('dir');
+            const txt = document.getElementById('rtlText');
+            if (txt) txt.textContent = dir === 'rtl' ? 'LTR' : 'RTL';
+        }
+
+        function toggleRTL() {
+            const html = document.documentElement;
+            const currentDir = html.getAttribute('dir');
+            const nextDir = currentDir === 'rtl' ? 'ltr' : 'rtl';
+            html.setAttribute('dir', nextDir);
+            localStorage.setItem('dir', nextDir);
+            updateRTLUI();
+        }
+
+        function initRTL() {
+            const dir = localStorage.getItem('dir');
+            if (dir) {
+                document.documentElement.setAttribute('dir', dir);
+            }
+            updateRTLUI();
+        }
+
+        // Search Form Handler
+        function handleSearch(e) {
+            e.preventDefault();
+            const query = document.getElementById('searchInput').value.trim();
+            if (query) {
+                window.location.href = `services.html?search=${encodeURIComponent(query)}`;
+            } else {
+                window.location.href = 'services.html';
+            }
+        }
+
+        initTheme();
+        initRTL();
+    </script>
+
+    <!-- ================= INTERACTIVE SPEED DIAL FAB WIDGET ================= -->
+    <div id="fabWidget" class="fixed bottom-6 right-6 rtl:right-auto rtl:left-6 z-50 flex flex-col items-end rtl:items-start gap-3 select-none">
+        
+        <!-- Expanded Speed Dial Menu Items -->
+        <div id="fabMenu" class="flex flex-col items-end rtl:items-start gap-3 transition-all duration-300 transform origin-bottom scale-95 opacity-0 pointer-events-none">
+            
+            <!-- WhatsApp / Live Chat FAB -->
+            <a href="https://wa.me/18005553496" target="_blank" class="group flex items-center gap-2">
+                <span class="px-2.5 py-1 bg-slate-900/90 text-white text-[11px] font-bold rounded-xl shadow-md backdrop-blur-md opacity-0 group-hover:opacity-100 transition-opacity">
+                    WhatsApp Chat
+                </span>
+                <span class="w-11 h-11 rounded-full bg-emerald-500 hover:bg-emerald-400 text-white flex items-center justify-center shadow-lg shadow-emerald-500/30 hover:scale-110 transition-transform">
+                    <i class="fa-brands fa-whatsapp text-xl"></i>
+                </span>
+            </a>
+
+            <!-- 24/7 Emergency Call FAB -->
+            <a href="tel:+18005553496" class="group flex items-center gap-2">
+                <span class="px-2.5 py-1 bg-slate-900/90 text-white text-[11px] font-bold rounded-xl shadow-md backdrop-blur-md opacity-0 group-hover:opacity-100 transition-opacity">
+                    24/7 Call Dispatch
+                </span>
+                <span class="w-11 h-11 rounded-full bg-blue-600 hover:bg-blue-500 text-white flex items-center justify-center shadow-lg shadow-blue-600/30 hover:scale-110 transition-transform">
+                    <i class="fa-solid fa-phone-volume text-base animate-pulse"></i>
+                </span>
+            </a>
+
+            <!-- Track Repair Status FAB -->
+            <a href="track-repair.html" class="group flex items-center gap-2">
+                <span class="px-2.5 py-1 bg-slate-900/90 text-white text-[11px] font-bold rounded-xl shadow-md backdrop-blur-md opacity-0 group-hover:opacity-100 transition-opacity">
+                    Live Repair Tracker
+                </span>
+                <span class="w-11 h-11 rounded-full bg-purple-600 hover:bg-purple-500 text-white flex items-center justify-center shadow-lg shadow-purple-600/30 hover:scale-110 transition-transform">
+                    <i class="fa-solid fa-truck-fast text-sm"></i>
+                </span>
+            </a>
+
+        </div>
+
+        <!-- Main Primary FAB Trigger Button -->
+        <div class="flex items-center gap-2">
+            <!-- Scroll To Top Button (Shows on scroll) -->
+            <button id="scrollToTopBtn" onclick="window.scrollTo({top: 0, behavior: 'smooth'})" type="button" class="hidden w-11 h-11 rounded-full bg-white/90 dark:bg-slate-900/90 text-slate-700 dark:text-slate-200 hover:bg-blue-600 hover:text-white dark:hover:bg-blue-600 dark:hover:text-white border border-slate-200 dark:border-slate-800 shadow-lg flex items-center justify-center transition-all duration-300" title="Back to Top">
+                <i class="fa-solid fa-arrow-up text-xs"></i>
+            </button>
+
+            <!-- Main Toggle Button with Fixora Logo -->
+            <button id="fabMainBtn" onclick="toggleFabMenu()" type="button" class="w-14 h-14 rounded-full bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-500 hover:to-indigo-500 text-white shadow-2xl shadow-blue-600/40 flex items-center justify-center hover:scale-105 transition-transform duration-300 focus:outline-none relative group" title="Fixora Quick Actions">
+                <div id="fabLogoContainer" class="flex items-center justify-center relative transition-transform duration-300">
+                    <span class="text-2xl font-black text-white tracking-tighter select-none font-sans">F</span>
+                    <i class="fa-solid fa-screwdriver-wrench text-[9px] text-blue-200 absolute -bottom-0.5 -right-1 transform rotate-45"></i>
+                </div>
+                <i id="fabMainIcon" class="fa-solid fa-xmark text-2xl hidden transition-transform duration-300"></i>
+            </button>
+        </div>
+
+    </div>
+
+    <script>
+        // Toggle FAB Speed Dial Menu
+        function toggleFabMenu() {
+            const menu = document.getElementById('fabMenu');
+            const logo = document.getElementById('fabLogoContainer');
+            const icon = document.getElementById('fabMainIcon');
+            if (!menu || !logo || !icon) return;
+            const isOpen = menu.classList.contains('opacity-100');
+            if (isOpen) {
+                menu.classList.add('opacity-0', 'pointer-events-none', 'scale-95');
+                menu.classList.remove('opacity-100', 'pointer-events-auto', 'scale-100');
+                logo.classList.remove('hidden');
+                logo.classList.add('flex');
+                icon.classList.add('hidden');
+            } else {
+                menu.classList.remove('opacity-0', 'pointer-events-none', 'scale-95');
+                menu.classList.add('opacity-100', 'pointer-events-auto', 'scale-100');
+                logo.classList.add('hidden');
+                logo.classList.remove('flex');
+                icon.classList.remove('hidden');
+            }
+        }
+
+        // Scroll To Top FAB Visibility Handler
+        window.addEventListener('scroll', function() {
+            const btn = document.getElementById('scrollToTopBtn');
+            if (btn) {
+                if (window.scrollY > 300) {
+                    btn.classList.remove('hidden');
+                } else {
+                    btn.classList.add('hidden');
+                }
+            }
+        });
+    </script>
+</body>
+</html>

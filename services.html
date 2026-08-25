@@ -4,6 +4,8 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Fixora — Complete Appliance Repair Services</title>
+    <!-- Favicon -->
+    <link rel="icon" type="image/svg+xml" href="favicon.svg">
     <!-- Tailwind CSS CDN -->
     <script src="https://cdn.tailwindcss.com"></script>
     <script>
@@ -939,6 +941,64 @@
         </section>
 
 
+        <!-- ================= SERVICES FAQ SECTION ================= -->
+        <section id="services-faq" class="py-16 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 border-t border-slate-200/60 dark:border-slate-800">
+            <div class="text-center max-w-3xl mx-auto space-y-3 mb-12">
+                <span class="text-xs font-bold text-blue-600 dark:text-blue-400 uppercase tracking-widest bg-blue-50 dark:bg-blue-950/60 px-3.5 py-1.5 rounded-full border border-blue-200 dark:border-blue-800">
+                    <i class="fa-solid fa-circle-question mr-1"></i> Service Questions
+                </span>
+                <h2 class="text-2xl sm:text-4xl font-black text-slate-900 dark:text-white tracking-tight">
+                    Frequently Asked Service Questions
+                </h2>
+                <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-300">
+                    Quick answers regarding genuine OEM parts, technician arrival times, and service booking processes.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6 max-w-5xl mx-auto">
+                <div class="p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200/90 dark:border-slate-800 shadow-sm space-y-2">
+                    <h4 class="text-sm font-bold text-slate-900 dark:text-white flex items-center gap-2">
+                        <i class="fa-solid fa-gears text-blue-500 text-base shrink-0"></i>
+                        <span>Do you use genuine original OEM replacement parts?</span>
+                    </h4>
+                    <p class="text-xs text-slate-600 dark:text-slate-400 leading-relaxed">
+                        Yes, 100% of our spare parts are sourced directly from factory OEM distributors (Samsung, LG, Whirlpool, Bosch, etc.) with official manufacturer serial tracking.
+                    </p>
+                </div>
+
+                <div class="p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200/90 dark:border-slate-800 shadow-sm space-y-2">
+                    <h4 class="text-sm font-bold text-slate-900 dark:text-white flex items-center gap-2">
+                        <i class="fa-solid fa-truck-fast text-emerald-500 text-base shrink-0"></i>
+                        <span>How fast can I get a technician to inspect my appliance?</span>
+                    </h4>
+                    <p class="text-xs text-slate-600 dark:text-slate-400 leading-relaxed">
+                        Our mobile fleet operates same-day dispatches. Same-day bookings placed before 4 PM typically receive a technician within 45 minutes.
+                    </p>
+                </div>
+
+                <div class="p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200/90 dark:border-slate-800 shadow-sm space-y-2">
+                    <h4 class="text-sm font-bold text-slate-900 dark:text-white flex items-center gap-2">
+                        <i class="fa-solid fa-shield-halved text-amber-500 text-base shrink-0"></i>
+                        <span>Are repair services covered by a warranty?</span>
+                    </h4>
+                    <p class="text-xs text-slate-600 dark:text-slate-400 leading-relaxed">
+                        Every single service call includes a comprehensive 90-day warranty covering both replacement parts and repair labor.
+                    </p>
+                </div>
+
+                <div class="p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200/90 dark:border-slate-800 shadow-sm space-y-2">
+                    <h4 class="text-sm font-bold text-slate-900 dark:text-white flex items-center gap-2">
+                        <i class="fa-solid fa-calendar-check text-purple-500 text-base shrink-0"></i>
+                        <span>Can I reschedule my service appointment?</span>
+                    </h4>
+                    <p class="text-xs text-slate-600 dark:text-slate-400 leading-relaxed">
+                        Absolutely! You can easily modify your appointment slot online via our live repair tracker or by contacting dispatch support.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+
         <!-- ================= SECTION 7: CHOOSE YOUR SERVICE & BOOK (FLOATING GLASSMORPHIC BOOKING HUB DESIGN) ================= -->
         <section id="serv-book" class="min-h-[90vh] relative flex items-center justify-center bg-cover bg-center text-white px-4 sm:px-6 lg:px-8 py-20 overflow-hidden" style="background-image: linear-gradient(to bottom, rgba(3,7,18,0.85), rgba(15,23,42,0.95)), url('images/services_technician_homeowner.svg');">
             <div class="max-w-4xl mx-auto w-full space-y-8 relative z-10">
@@ -1356,13 +1416,99 @@
                 handleScroll();
             }
         }
+    </script>
 
-        if (document.readyState === 'loading') {
-            document.addEventListener('DOMContentLoaded', activateNavbar);
-        } else {
-            activateNavbar();
+    <!-- ================= INTERACTIVE SPEED DIAL FAB WIDGET ================= -->
+    <div id="fabWidget" class="fixed bottom-6 right-6 rtl:right-auto rtl:left-6 z-50 flex flex-col items-end rtl:items-start gap-3 select-none">
+        
+        <!-- Expanded Speed Dial Menu Items -->
+        <div id="fabMenu" class="flex flex-col items-end rtl:items-start gap-3 transition-all duration-300 transform origin-bottom scale-95 opacity-0 pointer-events-none">
+            
+            <!-- WhatsApp / Live Chat FAB -->
+            <a href="https://wa.me/18005553496" target="_blank" class="group flex items-center gap-2">
+                <span class="px-2.5 py-1 bg-slate-900/90 text-white text-[11px] font-bold rounded-xl shadow-md backdrop-blur-md opacity-0 group-hover:opacity-100 transition-opacity">
+                    WhatsApp Chat
+                </span>
+                <span class="w-11 h-11 rounded-full bg-emerald-500 hover:bg-emerald-400 text-white flex items-center justify-center shadow-lg shadow-emerald-500/30 hover:scale-110 transition-transform">
+                    <i class="fa-brands fa-whatsapp text-xl"></i>
+                </span>
+            </a>
+
+            <!-- 24/7 Emergency Call FAB -->
+            <a href="tel:+18005553496" class="group flex items-center gap-2">
+                <span class="px-2.5 py-1 bg-slate-900/90 text-white text-[11px] font-bold rounded-xl shadow-md backdrop-blur-md opacity-0 group-hover:opacity-100 transition-opacity">
+                    24/7 Call Dispatch
+                </span>
+                <span class="w-11 h-11 rounded-full bg-blue-600 hover:bg-blue-500 text-white flex items-center justify-center shadow-lg shadow-blue-600/30 hover:scale-110 transition-transform">
+                    <i class="fa-solid fa-phone-volume text-base animate-pulse"></i>
+                </span>
+            </a>
+
+            <!-- Track Repair Status FAB -->
+            <a href="track-repair.html" class="group flex items-center gap-2">
+                <span class="px-2.5 py-1 bg-slate-900/90 text-white text-[11px] font-bold rounded-xl shadow-md backdrop-blur-md opacity-0 group-hover:opacity-100 transition-opacity">
+                    Live Repair Tracker
+                </span>
+                <span class="w-11 h-11 rounded-full bg-purple-600 hover:bg-purple-500 text-white flex items-center justify-center shadow-lg shadow-purple-600/30 hover:scale-110 transition-transform">
+                    <i class="fa-solid fa-truck-fast text-sm"></i>
+                </span>
+            </a>
+
+        </div>
+
+        <!-- Main Primary FAB Trigger Button -->
+        <div class="flex items-center gap-2">
+            <!-- Scroll To Top Button (Shows on scroll) -->
+            <button id="scrollToTopBtn" onclick="window.scrollTo({top: 0, behavior: 'smooth'})" type="button" class="hidden w-11 h-11 rounded-full bg-white/90 dark:bg-slate-900/90 text-slate-700 dark:text-slate-200 hover:bg-blue-600 hover:text-white dark:hover:bg-blue-600 dark:hover:text-white border border-slate-200 dark:border-slate-800 shadow-lg flex items-center justify-center transition-all duration-300" title="Back to Top">
+                <i class="fa-solid fa-arrow-up text-xs"></i>
+            </button>
+
+            <!-- Main Toggle Button with Fixora Logo -->
+            <button id="fabMainBtn" onclick="toggleFabMenu()" type="button" class="w-14 h-14 rounded-full bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-500 hover:to-indigo-500 text-white shadow-2xl shadow-blue-600/40 flex items-center justify-center hover:scale-105 transition-transform duration-300 focus:outline-none relative group" title="Fixora Quick Actions">
+                <div id="fabLogoContainer" class="flex items-center justify-center relative transition-transform duration-300">
+                    <span class="text-2xl font-black text-white tracking-tighter select-none font-sans">F</span>
+                    <i class="fa-solid fa-screwdriver-wrench text-[9px] text-blue-200 absolute -bottom-0.5 -right-1 transform rotate-45"></i>
+                </div>
+                <i id="fabMainIcon" class="fa-solid fa-xmark text-2xl hidden transition-transform duration-300"></i>
+            </button>
+        </div>
+
+    </div>
+
+    <script>
+        // Toggle FAB Speed Dial Menu
+        function toggleFabMenu() {
+            const menu = document.getElementById('fabMenu');
+            const logo = document.getElementById('fabLogoContainer');
+            const icon = document.getElementById('fabMainIcon');
+            if (!menu || !logo || !icon) return;
+            const isOpen = menu.classList.contains('opacity-100');
+            if (isOpen) {
+                menu.classList.add('opacity-0', 'pointer-events-none', 'scale-95');
+                menu.classList.remove('opacity-100', 'pointer-events-auto', 'scale-100');
+                logo.classList.remove('hidden');
+                logo.classList.add('flex');
+                icon.classList.add('hidden');
+            } else {
+                menu.classList.remove('opacity-0', 'pointer-events-none', 'scale-95');
+                menu.classList.add('opacity-100', 'pointer-events-auto', 'scale-100');
+                logo.classList.add('hidden');
+                logo.classList.remove('flex');
+                icon.classList.remove('hidden');
+            }
         }
 
+        // Scroll To Top FAB Visibility Handler
+        window.addEventListener('scroll', function() {
+            const btn = document.getElementById('scrollToTopBtn');
+            if (btn) {
+                if (window.scrollY > 300) {
+                    btn.classList.remove('hidden');
+                } else {
+                    btn.classList.add('hidden');
+                }
+            }
+        });
     </script>
 </body>
 </html>
