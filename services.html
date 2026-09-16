@@ -100,6 +100,23 @@
         .modal-backdrop {
             backdrop-filter: blur(8px);
         }
+        ::-webkit-calendar-picker-indicator {
+            cursor: pointer;
+            filter: none;
+            opacity: 0.7;
+            transition: opacity 0.2s ease;
+        }
+        ::-webkit-calendar-picker-indicator:hover {
+            opacity: 1;
+        }
+        .dark ::-webkit-calendar-picker-indicator {
+            filter: invert(1) brightness(1.8) !important;
+            cursor: pointer;
+            opacity: 0.95;
+        }
+        .dark ::-webkit-calendar-picker-indicator:hover {
+            opacity: 1;
+        }
         [dir="rtl"] .dropdown-menu {
             left: auto;
             right: 0;

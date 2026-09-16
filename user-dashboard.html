@@ -89,10 +89,20 @@
         }
         ::-webkit-calendar-picker-indicator {
             cursor: pointer;
-            filter: invert(0.2);
+            filter: none;
+            opacity: 0.7;
+            transition: opacity 0.2s ease;
+        }
+        ::-webkit-calendar-picker-indicator:hover {
+            opacity: 1;
         }
         .dark ::-webkit-calendar-picker-indicator {
-            filter: invert(0.9) brightness(1.2) !important;
+            filter: invert(1) brightness(1.8) !important;
+            cursor: pointer;
+            opacity: 0.95;
+        }
+        .dark ::-webkit-calendar-picker-indicator:hover {
+            opacity: 1;
         }
         .custom-scrollbar::-webkit-scrollbar {
             width: 5px;
